@@ -1,3 +1,19 @@
+
+
+https://github.com/user-attachments/assets/f762d1ec-6b83-4e37-8ee8-9c81be5e8bc2
+
+
+
+https://github.com/user-attachments/assets/ae38606b-2977-4f88-8ec1-97301d339a79
+
+
+
+https://github.com/user-attachments/assets/7970bfa4-29ab-4d2f-978b-a58c237d53ed
+
+
+
+https://github.com/user-attachments/assets/0c28cdfd-eead-463e-8d37-354b1147f255
+
 # FacturaDIAN
 
 Facturación electrónica de venta con las reglas de la DIAN (IVA 19 % y ReteIVA 15 %).
