@@ -1,23 +1,13 @@
-
-
-https://github.com/user-attachments/assets/f762d1ec-6b83-4e37-8ee8-9c81be5e8bc2
-
-
-
-https://github.com/user-attachments/assets/ae38606b-2977-4f88-8ec1-97301d339a79
-
-
-
-https://github.com/user-attachments/assets/7970bfa4-29ab-4d2f-978b-a58c237d53ed
-
-
-
-https://github.com/user-attachments/assets/0c28cdfd-eead-463e-8d37-354b1147f255
-
 # FacturaDIAN
 
 Facturación electrónica de venta con las reglas de la DIAN (IVA 19 % y ReteIVA 15 %).
 Proyecto integrador de Desarrollo Orientado a Servicios 2026-2, Universidad Santo Tomás, Seccional Tunja.
+
+<img width="600" height="342" alt="pestanas" src="https://github.com/user-attachments/assets/3968ba93-0660-4324-8180-ee66d9b2dea1" />
+<img width="600" height="342" alt="facturas_clientes" src="https://github.com/user-attachments/assets/64e8fccf-1544-4def-9cf5-4cbfb764a15d" />
+<img width="600" height="343" alt="reportes" src="https://github.com/user-attachments/assets/01acf45d-220d-4522-ba55-d394aaf96206" />
+<img width="600" height="345" alt="login" src="https://github.com/user-attachments/assets/453b9756-e200-427a-a9ce-8d3b4963b165" />
+
 
 ## Integrante
 
