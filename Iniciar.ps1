@@ -51,4 +51,6 @@ Start-Job -ArgumentList $url, $puerto {
   }
 } | Out-Null
 
+& .\Respaldo.ps1
 & $java -jar app\quarkus-run.jar
+
