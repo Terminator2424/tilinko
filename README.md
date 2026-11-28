@@ -3,6 +3,12 @@
 Facturación electrónica de venta con las reglas de la DIAN (IVA 19 % y ReteIVA 15 %).
 Proyecto integrador de Desarrollo Orientado a Servicios 2026-2, Universidad Santo Tomás, Seccional Tunja.
 
+<img width="600" height="342" alt="pestanas" src="https://github.com/user-attachments/assets/3968ba93-0660-4324-8180-ee66d9b2dea1" />
+<img width="600" height="342" alt="facturas_clientes" src="https://github.com/user-attachments/assets/64e8fccf-1544-4def-9cf5-4cbfb764a15d" />
+<img width="600" height="343" alt="reportes" src="https://github.com/user-attachments/assets/01acf45d-220d-4522-ba55-d394aaf96206" />
+<img width="600" height="345" alt="login" src="https://github.com/user-attachments/assets/453b9756-e200-427a-a9ce-8d3b4963b165" />
+
+
 ## Integrante
 
 - Edison Javier Gonzalez Velosa
