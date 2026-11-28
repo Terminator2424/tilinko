@@ -87,7 +87,7 @@ public class UserService implements UserUseCase {
             return Optional.empty();
         }
         AppUser user = found.get();
-        if (user.isLocked()) {
+        if (user.isLocked() || !user.isActive()) {
             hasher.matches(password, dummyHash);
             return Optional.empty();
         }
@@ -106,7 +106,7 @@ public class UserService implements UserUseCase {
         if (username == null || username.isBlank()) {
             return Optional.empty();
         }
-        return repository.findByUsername(username.trim().toLowerCase()).filter(u -> !u.isLocked());
+        return repository.findByUsername(username.trim().toLowerCase()).filter(u -> !u.isLocked() && u.isActive());
     }
 
     @Override
@@ -135,7 +135,7 @@ public class UserService implements UserUseCase {
         repository.save(user);
     }
 
-    private void validatePassword(String password, String confirm, String username) {
+    @Override public java.util.List<AppUser> listCashiers() { return repository.findByRole(Role.CASHIER); } @Override public void setCashierActive(Long id, boolean active) { AppUser user = repository.findById(id).filter(u -> u.getRole() == Role.CASHIER).orElseThrow(() -> new BusinessException("No existe el cajero.")); user.setActive(active); repository.save(user); } private void validatePassword(String password, String confirm, String username) {
         if (password == null || password.isEmpty()) {
             throw new BusinessException("La contraseña es obligatoria.");
         }

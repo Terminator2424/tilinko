@@ -32,7 +32,7 @@ public class UserEntity {
     private LocalDateTime createdAt;
 
     @Column(length = 20)
-    private String role;
+    private String role; @Column(nullable = false) private boolean active = true;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -49,7 +49,7 @@ public class UserEntity {
     public LocalDateTime getLockedUntil() { return lockedUntil; }
     public void setLockedUntil(LocalDateTime lockedUntil) { this.lockedUntil = lockedUntil; }
     public LocalDateTime getCreatedAt() { return createdAt; }
-    public String getRole() { return role; }
+    public boolean isActive() { return active; } public void setActive(boolean active) { this.active = active; } public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }
