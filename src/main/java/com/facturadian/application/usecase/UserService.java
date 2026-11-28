@@ -135,7 +135,7 @@ public class UserService implements UserUseCase {
         repository.save(user);
     }
 
-    @Override public java.util.List<AppUser> listCashiers() { return repository.findByRole(Role.CASHIER); } @Override public void setCashierActive(Long id, boolean active) { AppUser user = repository.findById(id).filter(u -> u.getRole() == Role.CASHIER).orElseThrow(() -> new BusinessException("No existe el cajero.")); user.setActive(active); repository.save(user); } private void validatePassword(String password, String confirm, String username) {
+    @Override public java.util.List<AppUser> listCashiers() { return repository.findByRole(Role.CASHIER); } @Override public void setCashierActive(Long id, boolean active) { AppUser user = repository.findById(id).filter(u -> u.getRole() == Role.CASHIER).orElseThrow(() -> new BusinessException("No existe el cajero.")); user.setActive(active); repository.save(user); } @Override public void changeOwnPassword(String username, String current, String newPassword, String confirm) { AppUser user = repository.findByUsername(username).orElseThrow(() -> new BusinessException("No existe la cuenta.")); if (current == null || !hasher.matches(current, user.getPasswordHash())) { throw new BusinessException("La clave actual no es correcta."); } validatePassword(newPassword, confirm, user.getUsername()); user.setPasswordHash(hasher.hash(newPassword)); repository.save(user); } private void validatePassword(String password, String confirm, String username) {
         if (password == null || password.isEmpty()) {
             throw new BusinessException("La contraseña es obligatoria.");
         }

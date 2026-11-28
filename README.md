@@ -1,77 +1,39 @@
 # Tilinko
 
-Sistema de ventas y facturación para tiendas pequeñas: IVA 19 %, ReteIVA 15 %, escáner de código de barras y celular como lector.
+Ventas, inventario y caja para tiendas pequeñas en Windows.
 
-> **Aviso:** es un proyecto académico. No envía ni valida facturas ante la DIAN, así que no reemplaza la facturación electrónica legal.
+> No emite factura electrónica ante la DIAN: genera comprobantes de venta.
 
-<img width="600" height="342" alt="pestanas" src="https://github.com/user-attachments/assets/3968ba93-0660-4324-8180-ee66d9b2dea1" />
-<img width="600" height="342" alt="facturas_clientes" src="https://github.com/user-attachments/assets/64e8fccf-1544-4def-9cf5-4cbfb764a15d" />
-<img width="600" height="343" alt="reportes" src="https://github.com/user-attachments/assets/01acf45d-220d-4522-ba55-d394aaf96206" />
-<img width="600" height="345" alt="login" src="https://github.com/user-attachments/assets/453b9756-e200-427a-a9ce-8d3b4963b165" />
+## Instalar
+1. Descargue `Tilinko_Instalador.exe` desde [Releases](https://github.com/Terminator2424/tilinko/releases/latest).
+2. Instálelo y abra el icono Tilinko.
+3. La primera vez escriba su clave en `ADMIN_PASSWORD`, guarde y cierre.
+4. Entre con el usuario `admin`.
 
-## Para usar el programa (Windows)
-
-1. No necesita instalar programas: todo viene incluido.
-2. Descargue `Tilinko.zip` desde [Releases](https://github.com/Terminator2424/facturadian/releases/latest). No use el botón verde "Code".
-3. Clic derecho en el ZIP y "Extraer todo".
-4. Doble clic en `Iniciar_Tilinko.bat`.
-5. La primera vez se abre el Bloc de notas: escriba su clave en `ADMIN_PASSWORD`, guarde y cierre.
-6. Entre con el usuario `admin` y esa clave.
-
-La clave debe tener de 10 a 72 caracteres, con mayúscula, minúscula, número y símbolo, sin la palabra "admin".
-El archivo `LEEME_PRIMERO.txt` explica el correo, el celular y qué hacer si algo falla.
+No necesita instalar Java ni bases de datos.
 
 ## Funciones
+- Ventas con lector USB/Bluetooth o el celular como escáner.
+- Efectivo con cambio, Nequi, tarjeta y transferencia (registro del pago, sin verificación automática).
+- Tirilla de 58 u 80 mm y PDF.
+- Cuadre de caja, reportes, clientes y productos.
+- Roles de administrador y cajero; solo el administrador anula.
+- Copias de seguridad automáticas y restauración.
 
-- Facturas con estados Emitida, Pagada y Anulada, y descarga en PDF.
-- Clientes, catálogo de productos y reportes por fechas.
-- Lector de códigos de barras USB o Bluetooth.
-- Celular como escáner mediante código QR, en la misma red Wi-Fi.
-- Recuperación de contraseña por correo (enlace de un solo uso, 30 minutos).
-- Sugerencia de nombre de producto con Open Food Facts (requiere internet).
+## Varias cajas
+Instale solo en el PC principal. Los demás entran desde el navegador a la dirección que muestra la ventana (`https://IP:8443`), en una red privada.
 
-## Roles
+## Desarrollo
+Java 17, Quarkus, Hibernate Panache, H2, Qute y OpenPDF, con arquitectura hexagonal.
 
-| Acción | Administrador | Cajero |
-|---|---|---|
-| Crear facturas | No | Sí |
-| Ver, pagar, anular y descargar facturas | Sí | Sí |
-| Clientes y reportes | Sí | Sí |
-| Crear y modificar productos | Sí | No |
+    .\mvnw.cmd quarkus:dev
+    .\dev-lan.ps1
+    .\Crear_Paquete.bat
 
-## Reglas de negocio
+El instalador se genera con Inno Setup a partir de `instalador.iss`.
 
-- IVA del 19 % sobre el subtotal.
-- Si el cliente es agente retenedor, ReteIVA = 15 % del IVA. Total = subtotal + IVA - ReteIVA.
-- Solo una factura Emitida se puede pagar, anular o recibir ítems.
-- Los precios salen del catálogo y cada factura conserva el precio del momento de la venta.
-
-## Para desarrolladores
-
-Java 17, Quarkus 3.16, Hibernate ORM con Panache, H2, Qute, Bootstrap 5, OpenPDF y Swagger.
-
-Con Java 17 instalado y `.env.example` copiado como `.env`:
-
-    .\mvnw.cmd quarkus:dev          (solo computador, http://localhost:8080)
-    .\dev-lan.ps1                   (con celular, https://localhost:8443)
-
-Para generar el ZIP de usuario final: `.\Crear_Paquete.bat` (queda en `target\FacturaDIAN.zip`).
-
-En modo desarrollo: `admin` / `Tienda2026*Dian` y `demo` / `Fact2026*Dian`.
-
-Swagger UI disponible solo en modo desarrollo: /q/swagger-ui
-
-### Arquitectura hexagonal
-
-- `domain`: modelo y excepciones en Java puro.
-- `application`: puertos y casos de uso.
-- `infrastructure`: web, seguridad, persistencia, PDF, correo y catálogo externo.
-
-## Seguridad
-
-Contraseñas con BCrypt, protección CSRF, control por roles y bloqueo tras intentos fallidos.
-Solo el administrador crea cajeros. Con el modo celular el programa es visible en la red local: usar solo en redes de confianza.
+## Contribuir y licencia
+Vea [CONTRIBUTING.md](CONTRIBUTING.md) y [LICENSE](LICENSE).
 
 ## Autor
-
-Edison Javier Gonzalez Velosa. Proyecto integrador de Desarrollo Orientado a Servicios 2026-2, Universidad Santo Tomás, Seccional Tunja.
+Edison Javier Gonzalez Velosa

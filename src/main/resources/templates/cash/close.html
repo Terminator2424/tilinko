@@ -1,13 +1,13 @@
 {#include layout}
 {#title}Cuadre de caja{/title}
 {#body}<div class="rg-out"><section class="rg-paper">
-<h1>Cuadre de caja</h1>
+<div class="rg-head"><div><span class="rg-eyebrow">Cierre del d&iacute;a</span><h1 class="rg-h1">Cuadre de <em>caja</em></h1></div></div>
 <p>{#if admin}Ventas de todos los cajeros{#else}Tus facturas cobradas{/if}</p>
 <form method="get" action="/cuadre" class="d-flex gap-2 mb-3">
-  <input type="date" name="fecha" value="{date}" class="form-control w-auto">
-  <button class="btn btn-dark" type="submit">Ver</button>
+  <input type="date" name="fecha" value="{date}" class="rg-in w-auto">
+  <button class="btn btn-primary rg-btn" type="submit">Ver</button>
 </form>
-<table class="table">
+<table class="rg-table">
   <thead><tr><th>M&eacute;todo</th><th>Facturas</th><th>Total</th></tr></thead>
   <tbody>
   {#for l in lines}<tr><td>{l.method}</td><td>{l.count}</td><td>{l.total.money}</td></tr>{/for}
@@ -16,9 +16,9 @@
 </table>
 <div id="arqueo" data-efectivo="{cash}">
   <label for="base">Base inicial</label>
-  <input id="base" class="form-control w-auto mb-2" inputmode="numeric">
+  <input id="base" class="rg-in mb-3" inputmode="numeric">
   <label for="contado">Efectivo contado en caja</label>
-  <input id="contado" class="form-control w-auto mb-2" inputmode="numeric">
+  <input id="contado" class="rg-in mb-3" inputmode="numeric">
   <p class="fs-4" id="diferencia" aria-live="polite"></p>
 </div>
 <script src="/js/cuadre.js"></script>

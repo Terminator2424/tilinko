@@ -34,7 +34,7 @@ public class AdminSeeder {
         } catch (BusinessException e) {
             Log.info("Administrador no creado: " + e.getMessage());
             try {
-                if (users.syncAdminPassword(username, password.get())) {
+                if (org.eclipse.microprofile.config.ConfigProvider.getConfig().getOptionalValue("ADMIN_RESET", Boolean.class).orElse(false) && users.syncAdminPassword(username, password.get())) {
                     Log.info("Clave del administrador actualizada desde ADMIN_PASSWORD.");
                 }
             } catch (BusinessException ex) {

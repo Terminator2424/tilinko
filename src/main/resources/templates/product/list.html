@@ -3,7 +3,7 @@
 {#body}<div class="rg-out"><section class="rg-paper">
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <div>
-        <h1 class="h4 mb-0">Catálogo de productos</h1>
+        <span class="rg-eyebrow">Inventario &middot; Precios</span><h1 class="rg-h1">Cat&aacute;logo de <em>productos</em></h1>
         <p class="text-muted mb-0">{total} producto(s)</p>
     </div>
     {#if isAdmin}
@@ -13,10 +13,10 @@
 
 <form method="get" action="/productos" class="row g-2 mb-3">
     <div class="col-12 col-md-5">
-        <input type="search" name="q" value="{q}" class="form-control" placeholder="Buscar por código o nombre">
+        <input type="search" name="q" value="{q}" class="rg-in" placeholder="Buscar por código o nombre">
     </div>
     <div class="col-6 col-md-3">
-        <select name="category" class="form-select">
+        <select name="category" class="rg-in">
             <option value="">Todas las categorías</option>
             {#for c in categories}
             <option value="{c}" {#if c == category}selected{/if}>{c}</option>
@@ -24,19 +24,19 @@
         </select>
     </div>
     <div class="col-6 col-md-2">
-        <select name="status" class="form-select">
+        <select name="status" class="rg-in">
             <option value="">Todos</option>
             <option value="activos" {#if status == 'activos'}selected{/if}>Activos</option>
             <option value="inactivos" {#if status == 'inactivos'}selected{/if}>Inactivos</option>
         </select>
     </div>
     <div class="col-12 col-md-2 d-grid">
-        <button type="submit" class="btn btn-outline-dark">Filtrar</button>
+        <button type="submit" class="btn btn-secondary rg-btn is-ghost">Filtrar</button>
     </div>
 </form>
 
 <div class="table-responsive">
-    <table class="table table-hover align-middle">
+    <table class="rg-table">
         <thead>
             <tr>
                 <th>Código</th>
@@ -53,14 +53,14 @@
                 <td><code>{p.code}</code></td>
                 <td>{p.name}</td>
                 <td>{#if p.category}{p.category}{#else}<span class="text-muted">Sin categoría</span>{/if}</td>
-                <td class="text-end">$ {p.unitPrice}</td>
+                <td class="text-end">{p.unitPrice.money}</td>
                 <td>{#if p.active}<span class="badge text-bg-success">Activo</span>{#else}<span class="badge text-bg-secondary">Inactivo</span>{/if}</td>
                 {#if isAdmin}
                 <td class="text-end">
-                    <a class="btn btn-sm btn-outline-dark" href="/productos/{p.id}/editar">Editar</a>
+                    <a class="btn btn-sm btn-secondary rg-btn is-ghost" href="/productos/{p.id}/editar">Editar</a>
                     <form method="post" action="/productos/{p.id}/estado" class="d-inline">
                         {#include partials/csrf /}
-                        <button type="submit" class="btn btn-sm btn-outline-secondary">{#if p.active}Desactivar{#else}Activar{/if}</button>
+                        <button type="submit" class="btn btn-sm btn-secondary rg-btn is-ghost">{#if p.active}Desactivar{#else}Activar{/if}</button>
                     </form>
                 </td>
                 {/if}
@@ -75,8 +75,8 @@
 <nav class="d-flex justify-content-between align-items-center" aria-label="Paginación">
     <span class="text-muted">Página {currentPage} de {totalPages}</span>
     <div class="btn-group">
-        {#if hasPrev}<a class="btn btn-outline-dark btn-sm" href="/productos?{baseQuery}&page={prevPage}">&laquo; Anterior</a>{/if}
-        {#if hasNext}<a class="btn btn-outline-dark btn-sm" href="/productos?{baseQuery}&page={nextPage}">Siguiente &raquo;</a>{/if}
+        {#if hasPrev}<a class="btn btn-secondary rg-btn is-ghost btn-sm" href="/productos?{baseQuery}&page={prevPage}">&laquo; Anterior</a>{/if}
+        {#if hasNext}<a class="btn btn-secondary rg-btn is-ghost btn-sm" href="/productos?{baseQuery}&page={nextPage}">Siguiente &raquo;</a>{/if}
     </div>
 </nav>
 </section></div>{/body}

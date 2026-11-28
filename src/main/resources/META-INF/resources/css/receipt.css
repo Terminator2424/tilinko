@@ -132,3 +132,16 @@
 @keyframes flota { to { translate: 0 -18px; } }
 @media (max-width: 900px) { .deco i { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .deco i { animation: none; } }
+
+/* acabado-login */
+.deco { background: radial-gradient(ellipse 520px 620px at 50% 45%, #fffaf0 0%, #fffaf000 70%); }
+.rc-reg { box-shadow: 0 22px 40px #17130f40, inset 0 1px 0 #ffffff26; }
+.rc-ticket { box-shadow: 0 26px 50px #17130f26; }
+.rc-btn { transition: background .2s, transform .15s, box-shadow .2s; }
+.rc-btn:hover { background: #e0391f; transform: translateY(-2px); box-shadow: 0 10px 20px #e0391f55; }
+.rc-btn:active { transform: translateY(1px); box-shadow: none; }
+.rc-field input { transition: background .2s; }
+.rc-field input:focus { background: #fbeae2; }
+.rc-tag { filter: drop-shadow(0 10px 12px #17130f33); transition: scale .2s; }
+.rc-tag:hover { scale: 1.08; }
+.rc-meter { margin-right: 70px; }

@@ -1,9 +1,9 @@
 {#include layout}
 {#title}Cajeros{/title}
 {#body}<div class="rg-out"><section class="rg-paper">
-<h1>Cajeros</h1>
-<p><a class="btn btn-dark" href="/registro">Crear cajero</a></p>
-<table class="table">
+<div class="rg-head"><div><span class="rg-eyebrow">Equipo &middot; Accesos</span><h1 class="rg-h1">Nuestros <em>cajeros</em></h1></div></div>
+<p><a class="btn btn-primary rg-btn" href="/registro">Crear cajero</a></p>
+<table class="rg-table">
   <thead><tr><th>Nombre</th><th>Usuario</th><th>Estado</th><th></th></tr></thead>
   <tbody>
   {#for c in cashiers}
@@ -15,7 +15,7 @@
         <form method="post" action="/cajeros/{c.id}/estado">
           {#include partials/csrf /}
           <input type="hidden" name="activo" value="{#if c.active}false{#else}true{/if}">
-          <button type="submit" class="btn btn-sm btn-outline-dark">{#if c.active}Desactivar{#else}Activar{/if}</button>
+          <button type="submit" class="btn btn-secondary rg-btn is-ghost">{#if c.active}Desactivar{#else}Activar{/if}</button>
         </form>
       </td>
     </tr>

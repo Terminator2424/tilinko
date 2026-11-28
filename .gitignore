@@ -34,3 +34,12 @@ hs_err_pid*
 certs/
 
 .backup-*/
+
+datos/
+clases.txt
+*.mv.db
+
+datos/
+dev/
+clases.txt
+*.mv.db

@@ -18,3 +18,8 @@ Paselas a una USB. Para recuperar: cierre el programa y abra Restaurar.bat.
 
 CORREO (opcional): en .env llene MAIL_USERNAME y MAIL_PASSWORD
 (contrasena de aplicacion de Google).
+
+CLAVE
+  Se cambia en el boton Mi clave.
+  Si el dueno la olvida: en .env ponga ADMIN_PASSWORD=ClaveNueva y agregue ADMIN_RESET=true,
+  abra el programa, cierrelo y borre la linea ADMIN_RESET.

@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/app.css">
     <link rel="stylesheet" href="/css/pos.css">
 </head>
-<body class="rg-body">
+<body class="rg-body"><div class="fondo" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c">$</i><i class="d">%</i><i class="e"></i><i class="f"></i></div>
 
 <div class="rg-toasts" aria-live="polite">
     {#if success}
@@ -43,7 +43,7 @@
             <a class="rg-key" data-match="/cuadre" href="/cuadre">Cuadre</a><a class="rg-key" data-match="/reportes" href="/reportes">Reportes</a>
             
             {#if inject:me.admin}<a class="rg-key" data-match="/cajeros" href="/cajeros">Cajeros</a>{/if}
-            <form method="post" action="/salir" class="d-inline">
+            <a class="rg-key" data-match="/mi-clave" href="/mi-clave">Mi clave</a><form method="post" action="/salir" class="d-inline">
 {#include partials/csrf /}<button type="submit" class="rg-key is-dark">Salir</button></form>
         </nav>
     </div>

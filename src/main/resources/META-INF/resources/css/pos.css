@@ -5,4 +5,17 @@
 .pos-list li small { opacity: .75; white-space: nowrap; }
 .pos-list li.is-active, .pos-list li:hover { background: #14110f; color: #fff; }
 .pos-list li.pos-empty { cursor: default; background: #fff; color: #14110f; justify-content: center; }
-.pos-price { text-align: right; font-size: .85rem; }
+.pos-price { text-align: right; font-size: .85rem; }.rg-paper code { color: #17130f; font-weight: 700; }
+
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.fondo i { position: absolute; display: grid; place-items: center; font: 700 38px monospace; font-style: normal; }
+.fondo .a { width: 360px; height: 360px; border-radius: 50%; background: #f6c95c40; left: -140px; top: 90px; }
+.fondo .b { width: 440px; height: 440px; border-radius: 50%; background: #e0391f1c; right: -170px; bottom: -130px; }
+.fondo .c { width: 84px; height: 84px; border-radius: 50%; background: #f6c95c; left: 5%; bottom: 16%; animation: flotar 10s ease-in-out infinite alternate; }
+.fondo .d { width: 72px; height: 72px; border-radius: 50%; background: #edb4a4; right: 6%; top: 24%; animation: flotar 12s ease-in-out infinite alternate-reverse; }
+.fondo .e { width: 170px; height: 60px; left: 3%; top: 48%; rotate: -14deg; opacity: .14; background: repeating-linear-gradient(90deg, #17130f 0 3px, transparent 3px 7px, #17130f 7px 8px, transparent 8px 13px); }
+.fondo .f { width: 150px; height: 150px; border-radius: 50%; border: 20px dashed #17130f18; right: 5%; top: 58%; }
+@keyframes flotar { to { translate: 0 -16px; } }
+@media (max-width: 1200px) { .fondo i { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .fondo i { animation: none; } }
+@media print { .fondo { display: none; } }
