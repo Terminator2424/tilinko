@@ -7,5 +7,5 @@ public interface UserRepositoryPort {
     AppUser save(AppUser user);
     Optional<AppUser> findByUsername(String username);
     Optional<AppUser> findByEmail(String email);
-    boolean existsAdmin();
+    boolean existsAdmin(); Optional<AppUser> findById(Long id); java.util.List<AppUser> findByRole(com.facturadian.domain.model.Role role);
 }

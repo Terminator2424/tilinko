@@ -40,7 +40,7 @@ public class UserRepositoryAdapter implements UserRepositoryPort {
     }
 
     @Override
-    public boolean existsAdmin() {
+    public Optional<AppUser> findById(Long id) { return repository.findByIdOptional(id).map(UserMapper::toDomain); } @Override public java.util.List<AppUser> findByRole(Role role) { return repository.list("role = ?1 order by fullName", role.name()).stream().map(UserMapper::toDomain).toList(); } @Override public boolean existsAdmin() {
         return repository.count("role", Role.ADMIN.name()) > 0;
     }
 }

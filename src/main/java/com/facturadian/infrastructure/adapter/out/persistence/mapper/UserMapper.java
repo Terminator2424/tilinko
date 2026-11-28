@@ -17,7 +17,7 @@ public final class UserMapper {
         u.setPasswordHash(e.getPasswordHash());
         u.setFailedAttempts(e.getFailedAttempts());
         u.setLockedUntil(e.getLockedUntil());
-        u.setCreatedAt(e.getCreatedAt());
+        u.setCreatedAt(e.getCreatedAt()); u.setActive(e.isActive());
         u.setRole(e.getRole() == null ? Role.CASHIER : Role.valueOf(e.getRole()));
         return u;
     }
@@ -33,7 +33,7 @@ public final class UserMapper {
         e.setFailedAttempts(d.getFailedAttempts());
         e.setLockedUntil(d.getLockedUntil());
         e.setCreatedAt(d.getCreatedAt());
-        e.setRole(d.getRole().name());
+        e.setRole(d.getRole().name()); e.setActive(d.isActive());
         return e;
     }
 }

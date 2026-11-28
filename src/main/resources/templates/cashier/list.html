@@ -1,0 +1,26 @@
+{#include layout}
+{#title}Cajeros{/title}
+{#body}
+<h1>Cajeros</h1>
+<p><a class="btn btn-dark" href="/registro">Crear cajero</a></p>
+<table class="table">
+  <thead><tr><th>Nombre</th><th>Usuario</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {#for c in cashiers}
+    <tr>
+      <td>{c.fullName}</td>
+      <td>{c.username}</td>
+      <td>{#if c.active}Activo{#else}Desactivado{/if}</td>
+      <td>
+        <form method="post" action="/cajeros/{c.id}/estado">
+          {#include partials/csrf /}
+          <input type="hidden" name="activo" value="{#if c.active}false{#else}true{/if}">
+          <button type="submit" class="btn btn-sm btn-outline-dark">{#if c.active}Desactivar{#else}Activar{/if}</button>
+        </form>
+      </td>
+    </tr>
+  {/for}
+  </tbody>
+</table>
+{/body}
+{/include}

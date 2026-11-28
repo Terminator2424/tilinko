@@ -11,7 +11,7 @@ Sistema de ventas y facturación para tiendas pequeñas: IVA 19 %, ReteIVA 15 %,
 
 ## Para usar el programa (Windows)
 
-1. Instale [XAMPP](https://www.apachefriends.org) en `C:\xampp`. Java ya viene incluido.
+1. No necesita instalar programas: todo viene incluido.
 2. Descargue `FacturaDIAN.zip` desde [Releases](https://github.com/Terminator2424/facturadian/releases/latest). No use el botón verde "Code".
 3. Clic derecho en el ZIP y "Extraer todo".
 4. Doble clic en `Iniciar_FacturaDIAN.bat`.
@@ -48,9 +48,9 @@ El archivo `LEEME_PRIMERO.txt` explica el correo, el celular y qué hacer si alg
 
 ## Para desarrolladores
 
-Java 17, Quarkus 3.16, Hibernate ORM con Panache, MariaDB, Qute, Bootstrap 5, OpenPDF y Swagger.
+Java 17, Quarkus 3.16, Hibernate ORM con Panache, H2, Qute, Bootstrap 5, OpenPDF y Swagger.
 
-Con MySQL de XAMPP encendido y `.env.example` copiado como `.env`:
+Con Java 17 instalado y `.env.example` copiado como `.env`:
 
     .\mvnw.cmd quarkus:dev          (solo computador, http://localhost:8080)
     .\dev-lan.ps1                   (con celular, https://localhost:8443)
