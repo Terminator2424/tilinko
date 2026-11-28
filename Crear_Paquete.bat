@@ -11,6 +11,9 @@ for %%f in (Iniciar_FacturaDIAN.bat Iniciar.ps1 Respaldo.ps1 LEEME_PRIMERO.txt .
   copy "%%f" "%P%\" >nul
   if errorlevel 1 goto error
 )
+for /f "tokens=2 delims==" %%j in ('java -XshowSettings:properties -version 2^>^&1 ^| findstr "java.home"') do set "JH=%%j"
+"%JH:~1%\bin\jlink.exe" --add-modules ALL-MODULE-PATH --strip-debug --no-header-files --no-man-pages --output "%P%\runtime"
+if errorlevel 1 goto error
 powershell -NoProfile -Command "Compress-Archive -Path '%P%' -DestinationPath 'target\FacturaDIAN.zip' -Force"
 if errorlevel 1 goto error
 echo Listo: target\FacturaDIAN.zip

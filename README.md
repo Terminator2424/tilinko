@@ -11,7 +11,7 @@ Sistema de ventas y facturación para tiendas pequeñas: IVA 19 %, ReteIVA 15 %,
 
 ## Para usar el programa (Windows)
 
-1. Instale [Java 17 o superior](https://adoptium.net) y [XAMPP](https://www.apachefriends.org) en `C:\xampp`.
+1. Instale [XAMPP](https://www.apachefriends.org) en `C:\xampp`. Java ya viene incluido.
 2. Descargue `FacturaDIAN.zip` desde [Releases](https://github.com/Terminator2424/facturadian/releases/latest). No use el botón verde "Code".
 3. Clic derecho en el ZIP y "Extraer todo".
 4. Doble clic en `Iniciar_FacturaDIAN.bat`.
