@@ -3,7 +3,6 @@ FACTURADIAN - COMO EMPEZAR
 Antes de todo: descomprima el ZIP (clic derecho > Extraer todo).
 
 PASO 1. Instalar los programas (una sola vez)
-  - Java 17 o superior: https://adoptium.net
   - XAMPP: https://www.apachefriends.org  (instalar en C:\xampp)
 
 PASO 2. Configurar (una sola vez)
