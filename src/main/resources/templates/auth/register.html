@@ -48,7 +48,7 @@
             <div class="rc-rule"></div>
 
             <form method="post" action="/registro" class="rc-form">
-{#include partials/csrf /}
+{#include partials/csrf /}{#if created}<p class="rc-msg" role="status">Cajero creado.</p>{/if}
                 {#if error}
                 <p class="rc-msg err" role="alert">{error}</p>
                 {/if}
@@ -91,7 +91,7 @@
             </form>
 
             <div class="rc-bars" aria-hidden="true"></div>
-            <p class="rc-alt">&iquest;Ya tienes cuenta? <a href="/login">Iniciar sesi&oacute;n</a></p>
+            <p class="rc-alt"><a href="/facturas">Volver a las facturas</a></p>
             <p class="rc-thanks">Gracias por su compra &middot; U. Santo Tom&aacute;s</p>
         </div>
     </div>

@@ -45,3 +45,12 @@ SI ALGO FALLA
     certificado es de su propio computador. Verifique que la direccion
     sea la que muestra su PC, pulse "Avanzado" y "Continuar".
     El celular y el PC deben estar en el mismo Wi-Fi.
+
+CAJEROS
+  Entre como admin y use el boton Cajeros.
+
+OTROS COMPUTADORES (misma red)
+  No instalan nada. En el navegador: https://IP-DEL-PC-PRINCIPAL:8443
+
+COPIAS DE SEGURIDAD
+  Quedan en Documentos\RespaldosFacturaDIAN. Paselas a una USB.

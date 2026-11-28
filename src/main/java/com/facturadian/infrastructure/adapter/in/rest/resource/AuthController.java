@@ -68,14 +68,16 @@ public class AuthController {
 
     @GET
     @Path("/registro")
+    @jakarta.annotation.security.RolesAllowed("admin")
     @Produces(MediaType.TEXT_HTML)
     @Operation(summary = "Pantalla de registro")
-    public TemplateInstance registerPage() {
-        return register.instance();
+    public TemplateInstance registerPage(@QueryParam("created") String created) {
+        return register.data("created", created != null);
     }
 
     @POST
     @Path("/registro")
+    @jakarta.annotation.security.RolesAllowed("admin")
     @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
     @Produces(MediaType.TEXT_HTML)
     @Operation(summary = "Registrar usuario")
@@ -86,7 +88,7 @@ public class AuthController {
                                @FormParam("confirm") String confirm) {
         try {
             users.register(username, fullName, email, password, confirm);
-            return Response.seeOther(URI.create("/login?registered=true")).build();
+            return Response.seeOther(URI.create("/registro?created=true")).build();
         } catch (BusinessException e) {
             String html = register.data("error", e.getMessage())
                     .data("username", username)

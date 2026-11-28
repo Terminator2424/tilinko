@@ -1,4 +1,4 @@
-# FacturaDIAN
+﻿# FacturaDIAN
 
 Sistema de ventas y facturación para tiendas pequeñas: IVA 19 %, ReteIVA 15 %, escáner de código de barras y celular como lector.
 
@@ -59,7 +59,7 @@ Para generar el ZIP de usuario final: `.\Crear_Paquete.bat` (queda en `target\Fa
 
 En modo desarrollo: `admin` / `Tienda2026*Dian` y `demo` / `Fact2026*Dian`.
 
-Documentación de la API: `/q/swagger-ui`.
+Swagger UI disponible solo en modo desarrollo: /q/swagger-ui
 
 ### Arquitectura hexagonal
 
@@ -70,7 +70,7 @@ Documentación de la API: `/q/swagger-ui`.
 ## Seguridad
 
 Contraseñas con BCrypt, protección CSRF, control por roles y bloqueo tras intentos fallidos.
-Con el modo celular la aplicación es visible en la red local y el registro de cajeros está abierto: úsela solo en una red de confianza.
+Solo el administrador crea cajeros. Con el modo celular el programa es visible en la red local: usar solo en redes de confianza.
 
 ## Autor
 
