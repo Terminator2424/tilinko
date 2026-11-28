@@ -23,7 +23,7 @@ public final class InvoiceMapper {
         d.setSubtotal(e.getSubtotal());
         d.setIva(e.getIva());
         d.setReteIva(e.getReteIva());
-        d.setTotal(e.getTotal());
+        d.setTotal(e.getTotal()); d.setPaymentMethod(e.getPaymentMethod()); d.setAmountReceived(e.getAmountReceived());
         return d;
     }
 
@@ -39,7 +39,7 @@ public final class InvoiceMapper {
         e.setSubtotal(d.getSubtotal());
         e.setIva(d.getIva());
         e.setReteIva(d.getReteIva());
-        e.setTotal(d.getTotal());
+        e.setTotal(d.getTotal()); e.setPaymentMethod(d.getPaymentMethod()); e.setAmountReceived(d.getAmountReceived());
         for (InvoiceItem item : d.getItems()) {
             e.getItems().add(InvoiceItemMapper.toEntity(item, e));
         }

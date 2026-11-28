@@ -60,7 +60,7 @@ public class InvoiceController {
 
     @Inject
     @Location("invoice/detail")
-    Template detailTemplate;
+    Template detailTemplate; @Inject @Location("invoice/ticket") Template ticketTemplate;
 
     @GET
     @Produces(MediaType.TEXT_HTML)
@@ -147,9 +147,9 @@ public class InvoiceController {
     @POST
     @Path("/{id}/pagar")
     @Operation(summary = "Marcar como pagada", description = "Cambia el estado de Emitida a Pagada")
-    public Response pay(@PathParam("id") Long id) {
+    public Response pay(@PathParam("id") Long id, @FormParam("metodo") String metodo, @FormParam("recibido") String recibido) {
         try {
-            invoiceUseCase.markAsPaid(id);
+            invoiceUseCase.markAsPaid(id, metodo, parseMoney(recibido));
             return redirect("/facturas/" + id, "La factura fue marcada como pagada.", null);
         } catch (BusinessException e) {
             return redirect("/facturas/" + id, null, e.getMessage());
@@ -183,7 +183,7 @@ public class InvoiceController {
         }
     }
 
-    private InvoiceStatus parseStatus(String value) {
+    @GET @Path("/{id}/tirilla") @Produces(MediaType.TEXT_HTML) public TemplateInstance ticket(@PathParam("id") Long id, @QueryParam("ancho") String ancho) { return ticketTemplate.data("invoice", invoiceUseCase.getInvoice(id)).data("narrow", "58".equals(ancho)); } private java.math.BigDecimal parseMoney(String value) { if (isBlank(value)) { return null; } try { return new java.math.BigDecimal(value.replaceAll("[\\s$.]", "").replace(",", ".")); } catch (NumberFormatException e) { throw new BusinessException("El dinero recibido no es un numero valido."); } } private InvoiceStatus parseStatus(String value) {
         if (isBlank(value)) {
             return null;
         }

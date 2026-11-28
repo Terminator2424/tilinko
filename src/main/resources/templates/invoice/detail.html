@@ -9,7 +9,9 @@
         </div>
         <div class="d-flex gap-2 flex-wrap" data-noprint>
             <a href="/facturas/{invoice.id}/pdf" class="btn btn-success rg-btn is-green">Descargar PDF</a>
-            <button type="button" class="btn btn-secondary rg-btn is-ghost" data-print>Imprimir</button>
+            <button type="button" class="btn btn-secondary rg-btn is-ghost" data-print>Imprimir hoja</button>
+<a class="btn btn-secondary rg-btn is-ghost" target="_blank" href="/facturas/{invoice.id}/tirilla?ancho=80">Tirilla 80 mm</a>
+<a class="btn btn-secondary rg-btn is-ghost" target="_blank" href="/facturas/{invoice.id}/tirilla?ancho=58">Tirilla 58 mm</a>
             <a href="/facturas" class="btn btn-secondary rg-btn is-ghost">Volver</a>
         </div>
     </div>
@@ -56,7 +58,12 @@
                 <div class="rg-line is-neg"><span>ReteIVA (15 % del IVA)</span><span class="lead"></span><b>- {invoice.reteIva.money}</b></div>
                 <div class="rg-line is-total"><span>TOTAL A PAGAR</span><span class="lead"></span><span>{invoice.total.money}</span></div>
 
-                <div class="rg-barcode" aria-hidden="true"></div>
+                {#if invoice.paymentLabel}<div class="rg-line"><span>Pago</span><span class="lead"></span><b>{invoice.paymentLabel}</b></div>{/if}
+{#if invoice.cash}
+<div class="rg-line"><span>Recibido</span><span class="lead"></span><b>{invoice.amountReceived.money}</b></div>
+<div class="rg-line"><span>Cambio</span><span class="lead"></span><b>{invoice.changeDue.money}</b></div>
+{/if}
+<div class="rg-barcode" aria-hidden="true"></div>
                 <p class="rg-thanks">Gracias por su compra</p>
             </article>
         </div>
@@ -90,7 +97,19 @@
                 <div class="d-grid gap-2">
                     <form action="/facturas/{invoice.id}/pagar" method="post" class="d-grid">
 {#include partials/csrf /}
-                        <button type="submit" class="btn btn-success rg-btn is-green">Marcar como pagada</button>
+                        <label for="metodo">M&eacute;todo de pago</label>
+<select id="metodo" name="metodo" class="rg-in mb-2">
+  <option value="EFECTIVO">Efectivo</option>
+  <option value="NEQUI">Nequi</option>
+  <option value="TARJETA">Tarjeta</option>
+  <option value="TRANSFERENCIA">Transferencia</option>
+</select>
+<div id="caja-efectivo" data-total="{invoice.total}">
+  <label for="recibido">Dinero recibido (vac&iacute;o = exacto)</label>
+  <input id="recibido" name="recibido" class="rg-in mb-2" inputmode="numeric" autocomplete="off">
+  <p class="fs-4" id="cambio" aria-live="polite"></p>
+</div>
+<button type="submit" class="btn btn-success rg-btn is-green">Cobrar</button>
                     </form>
                     <form action="/facturas/{invoice.id}/anular" method="post" class="d-grid" data-confirm="&iquest;Seguro que deseas anular esta factura?">
 {#include partials/csrf /}
@@ -106,6 +125,6 @@
             {/if}
         </div>
     </div>
-</section></div>
+</section></div><script src="/js/cobro.js"></script>
 {/body}
 {/include}

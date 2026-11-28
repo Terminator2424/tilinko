@@ -57,7 +57,7 @@ public class PdfGeneratorAdapter implements PdfGeneratorPort {
             info.setWidths(new float[]{1.5f, 4f});
             addInfoRow(info, "Fecha de emisión:", String.valueOf(invoice.getIssueDate()));
             addInfoRow(info, "Estado:", invoice.getStatus().getLabel());
-            addInfoRow(info, "Cajero:", invoice.getIssuedByName());
+            addInfoRow(info, "Cajero:", invoice.getIssuedByName()); if (invoice.getPaymentLabel() != null) { addInfoRow(info, "Pago:", invoice.getPaymentLabel()); } if (invoice.isCash()) { addInfoRow(info, "Recibido:", money(invoice.getAmountReceived())); addInfoRow(info, "Cambio:", money(invoice.getChangeDue())); }
             addInfoRow(info, "Cliente:", invoice.getClient().getName());
             addInfoRow(info, "NIT:", invoice.getClient().getNit());
             addInfoRow(info, "Correo:", invoice.getClient().getEmail() == null ? "-" : invoice.getClient().getEmail());
