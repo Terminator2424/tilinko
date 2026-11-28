@@ -1,4 +1,4 @@
-﻿# FacturaDIAN
+# Tilinko
 
 Sistema de ventas y facturación para tiendas pequeñas: IVA 19 %, ReteIVA 15 %, escáner de código de barras y celular como lector.
 
@@ -12,9 +12,9 @@ Sistema de ventas y facturación para tiendas pequeñas: IVA 19 %, ReteIVA 15 %,
 ## Para usar el programa (Windows)
 
 1. No necesita instalar programas: todo viene incluido.
-2. Descargue `FacturaDIAN.zip` desde [Releases](https://github.com/Terminator2424/facturadian/releases/latest). No use el botón verde "Code".
+2. Descargue `Tilinko.zip` desde [Releases](https://github.com/Terminator2424/facturadian/releases/latest). No use el botón verde "Code".
 3. Clic derecho en el ZIP y "Extraer todo".
-4. Doble clic en `Iniciar_FacturaDIAN.bat`.
+4. Doble clic en `Iniciar_Tilinko.bat`.
 5. La primera vez se abre el Bloc de notas: escriba su clave en `ADMIN_PASSWORD`, guarde y cierre.
 6. Entre con el usuario `admin` y esa clave.
 

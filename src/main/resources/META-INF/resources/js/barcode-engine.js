@@ -1,4 +1,4 @@
-/* Motor de lectura de códigos de barras de FacturaDIAN.
+/* Motor de lectura de códigos de barras de Tilinko.
  *  - Usa BarcodeDetector nativo sobre el video (Chrome y Samsung Internet en Android).
  *    Si no existe, usa html5-qrcode (ZXing en JavaScript).
  *  - Descarta lecturas con dígito verificador inválido y exige confirmar el mismo código varias veces seguidas.

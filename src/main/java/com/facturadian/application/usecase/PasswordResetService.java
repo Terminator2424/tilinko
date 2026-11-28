@@ -87,7 +87,7 @@ public class PasswordResetService implements PasswordResetUseCase {
         String name = escape(user.getFullName());
         int minutes = PasswordResetToken.VALID_MINUTES;
         String text = "Hola " + user.getFullName() + ",\n\n"
-                + "Recibimos una solicitud para restablecer tu contraseña de FacturaDIAN.\n"
+                + "Recibimos una solicitud para restablecer tu contraseña de Tilinko.\n"
                 + "Abre este enlace para crear una nueva (vale " + minutes + " minutos y solo se puede usar una vez):\n\n"
                 + link + "\n\n"
                 + "Si no fuiste tú, ignora este mensaje: tu contraseña no cambia.\n";
@@ -98,7 +98,7 @@ public class PasswordResetService implements PasswordResetUseCase {
                 + "</div>"
                 + "<div style=\"background-color: #2a251d; padding: 25px; border-radius: 6px; border-left: 4px solid #e8412c;\">"
                 + "<p style=\"font-size: 16px; margin-top: 0;\">Hola <b>" + name + "</b>,</p>"
-                + "<p style=\"font-size: 14px; line-height: 1.6;\">Recibimos una solicitud para restablecer tu contraseña de FacturaDIAN.</p>"
+                + "<p style=\"font-size: 14px; line-height: 1.6;\">Recibimos una solicitud para restablecer tu contraseña de Tilinko.</p>"
                 + "<div style=\"text-align: center; margin: 30px 0;\">"
                 + "<a href=\"" + link + "\" style=\"background-color: #e8412c; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: bold; display: inline-block; font-family: sans-serif;\">Crear contraseña nueva</a>"
                 + "</div>"
@@ -106,7 +106,7 @@ public class PasswordResetService implements PasswordResetUseCase {
                 + "</div>"
                 + "<p style=\"font-size: 12px; color: #9a948a; text-align: center; margin-top: 30px;\">Si no fuiste tú, ignora este mensaje. Tu contraseña no cambiará.</p>"
                 + "</div>";
-        sendAsync(new EmailSenderPort.Message(address, "Restablece tu contraseña de FacturaDIAN", text, html));
+        sendAsync(new EmailSenderPort.Message(address, "Restablece tu contraseña de Tilinko", text, html));
     }
 
     @Override
@@ -124,9 +124,9 @@ public class PasswordResetService implements PasswordResetUseCase {
         token.markUsed(now);
         tokens.save(token);
         tokens.invalidateOpenTokens(token.getEmail(), now);
-        sendAsync(new EmailSenderPort.Message(token.getEmail(), "Tu contraseña de FacturaDIAN fue cambiada",
-                "Tu contraseña de FacturaDIAN se acaba de cambiar. Si no fuiste tú, avisa al administrador de inmediato.\n",
-                "<p>Tu contraseña de FacturaDIAN se acaba de cambiar.</p>"
+        sendAsync(new EmailSenderPort.Message(token.getEmail(), "Tu contraseña de Tilinko fue cambiada",
+                "Tu contraseña de Tilinko se acaba de cambiar. Si no fuiste tú, avisa al administrador de inmediato.\n",
+                "<p>Tu contraseña de Tilinko se acaba de cambiar.</p>"
                         + "<p>Si no fuiste tú, avisa al administrador de inmediato.</p>"));
     }
 

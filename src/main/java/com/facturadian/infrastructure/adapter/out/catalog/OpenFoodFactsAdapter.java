@@ -73,7 +73,7 @@ public class OpenFoodFactsAdapter implements ProductSuggestionPort {
                 + ".json?fields=code,product_name,product_name_es,brands,quantity,categories_tags,image_front_small_url");
         HttpRequest request = HttpRequest.newBuilder(uri)
                 .timeout(Duration.ofMillis(timeoutMs))
-                .header("User-Agent", "FacturaDIAN/1.0 (" + contact + ")")
+                .header("User-Agent", "Tilinko/1.0 (" + contact + ")")
                 .header("Accept", "application/json")
                 .GET()
                 .build();

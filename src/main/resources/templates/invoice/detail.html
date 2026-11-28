@@ -25,8 +25,8 @@
                 <div class="rg-bigstamp is-red">ANULADA</div>
                 {/if}
 
-                <div class="rg-brand">Factura<em>DIAN</em></div>
-                <div class="rg-sub">Factura electr&oacute;nica de venta &middot; Tunja</div>
+                <div class="rg-brand">Tilin<em>ko</em></div>
+                <div class="rg-sub">Comprobante de venta</div>
                 <hr class="rg-rule">
 
                 <div class="rg-line"><span>N&deg; factura</span><span class="lead"></span><b>{invoice.invoiceNumber}</b></div>
@@ -63,7 +63,7 @@
 <div class="rg-line"><span>Recibido</span><span class="lead"></span><b>{invoice.amountReceived.money}</b></div>
 <div class="rg-line"><span>Cambio</span><span class="lead"></span><b>{invoice.changeDue.money}</b></div>
 {/if}
-<div class="rg-barcode" aria-hidden="true"></div>
+{#if invoice.statusBy}<div class="rg-line"><span>{invoice.status.label} por</span><span class="lead"></span><b>{invoice.statusBy}</b></div>{/if}<div class="rg-barcode" aria-hidden="true"></div>
                 <p class="rg-thanks">Gracias por su compra</p>
             </article>
         </div>
@@ -111,10 +111,10 @@
 </div>
 <button type="submit" class="btn btn-success rg-btn is-green">Cobrar</button>
                     </form>
-                    <form action="/facturas/{invoice.id}/anular" method="post" class="d-grid" data-confirm="&iquest;Seguro que deseas anular esta factura?">
+                    {#if inject:me.admin}<form action="/facturas/{invoice.id}/anular" method="post" class="d-grid" data-confirm="&iquest;Seguro que deseas anular esta factura?">
 {#include partials/csrf /}
                         <button type="submit" class="btn btn-danger rg-btn is-red">Anular factura</button>
-                    </form>
+                    </form>{/if}
                 </div>
                 <p class="rg-note mt-3 mb-0">Una factura pagada ya no se puede anular ni modificar.</p>
             </div>

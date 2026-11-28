@@ -1,6 +1,6 @@
 {#include layout}
 {#title}{#if editing}Editar producto{#else}Nuevo producto{/if}{/title}
-{#body}
+{#body}<div class="rg-out"><section class="rg-paper">
 <div class="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-6">
         <h1 class="h4 mb-3">{#if editing}Editar producto{#else}Registrar producto{/if}</h1>
@@ -49,7 +49,7 @@
         </form>
     </div>
 </div>
-{/body}
+</section></div>{/body}
 {#scripts}
 <script src="/js/html5-qrcode.min.js"></script>
 <script src="/js/scanner.js"></script>

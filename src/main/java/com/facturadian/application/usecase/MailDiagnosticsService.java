@@ -29,10 +29,10 @@ public class MailDiagnosticsService implements MailDiagnosticsUseCase {
             throw new BusinessException("Escribe un correo válido.");
         }
         EmailSenderPort.Status s = mail.status();
-        String text = "Si ves este mensaje, el envío de correo de FacturaDIAN funciona.\nEnviado: " + LocalDateTime.now() + "\n";
+        String text = "Si ves este mensaje, el envío de correo de Tilinko funciona.\nEnviado: " + LocalDateTime.now() + "\n";
         try {
-            mail.send(new EmailSenderPort.Message(address, "Prueba de correo de FacturaDIAN", text,
-                    "<p>Si ves este mensaje, el envío de correo de <b>FacturaDIAN</b> funciona.</p><p>Enviado: " + LocalDateTime.now() + "</p>"));
+            mail.send(new EmailSenderPort.Message(address, "Prueba de correo de Tilinko", text,
+                    "<p>Si ves este mensaje, el envío de correo de <b>Tilinko</b> funciona.</p><p>Enviado: " + LocalDateTime.now() + "</p>"));
         } catch (RuntimeException e) {
             Throwable root = e;
             while (root.getCause() != null && root.getCause() != root) {

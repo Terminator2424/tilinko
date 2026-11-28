@@ -86,16 +86,16 @@ public class InvoiceService implements InvoiceUseCase {
     }
 
     @Override
-    public Invoice markAsPaid(Long invoiceId, String method, java.math.BigDecimal received) {
+    public Invoice markAsPaid(Long invoiceId, String method, java.math.BigDecimal received, String user) {
         Invoice invoice = getInvoice(invoiceId);
-        invoice.pay(method, received);
+        invoice.pay(method, received); invoice.setStatusBy(user); invoice.setStatusAt(java.time.LocalDateTime.now());
         return invoiceRepository.save(invoice);
     }
 
     @Override
-    public Invoice cancelInvoice(Long invoiceId) {
+    public Invoice cancelInvoice(Long invoiceId, String user) {
         Invoice invoice = getInvoice(invoiceId);
-        invoice.cancel();
+        invoice.cancel(); invoice.setStatusBy(user); invoice.setStatusAt(java.time.LocalDateTime.now());
         return invoiceRepository.save(invoice);
     }
 

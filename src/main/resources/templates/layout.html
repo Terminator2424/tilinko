@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{#insert title}FacturaDIAN{/insert} | FacturaDIAN</title>
+    <title>{#insert title}Tilinko{/insert} | Tilinko</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/css/app.css">
     <link rel="stylesheet" href="/css/pos.css">
 </head>
@@ -30,9 +30,9 @@
 
 <header class="rg-top">
     <div class="container rg-top-in">
-        <a class="rg-logo" href="/facturas">Factura<em>DIAN</em></a>
+        <a class="rg-logo" href="/facturas">Tilin<em>ko</em></a>
         <div class="rg-lcd" role="status">
-            <span class="rg-lcd-l1 rg-caret" id="rg-screen">&gt; FACTURADIAN</span>
+            <span class="rg-lcd-l1 rg-caret" id="rg-screen">&gt; TILINKO</span>
             <span class="rg-lcd-l2"><span>{inject:me.roleLabel}: {inject:me.shortName}</span><span id="rg-clock">--:--:--</span></span>
         </div>
         <nav class="rg-keys" aria-label="Men&uacute; principal">
@@ -54,13 +54,9 @@
     {#insert body}{/insert}
 </main>
 
-<footer class="rg-foot">
-    <div class="container">
-        <em>FacturaDIAN</em> &middot; Universidad Santo Tom&aacute;s, Tunja &middot; Desarrollo Orientado a Servicios 2026-2
-    </div>
-</footer>
+<footer class="rg-foot"><div class="container"><em>Tilinko</em> &middot; Ventas e inventario</div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/bootstrap.bundle.min.js"></script>
 <script src="/js/app.js"></script>
 <script src="/js/scanner.js"></script>
 {#insert scripts}{/insert}

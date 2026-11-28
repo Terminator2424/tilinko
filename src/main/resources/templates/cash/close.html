@@ -1,6 +1,6 @@
 {#include layout}
 {#title}Cuadre de caja{/title}
-{#body}
+{#body}<div class="rg-out"><section class="rg-paper">
 <h1>Cuadre de caja</h1>
 <p>{#if admin}Ventas de todos los cajeros{#else}Tus facturas cobradas{/if}</p>
 <form method="get" action="/cuadre" class="d-flex gap-2 mb-3">
@@ -22,5 +22,5 @@
   <p class="fs-4" id="diferencia" aria-live="polite"></p>
 </div>
 <script src="/js/cuadre.js"></script>
-{/body}
+</section></div>{/body}
 {/include}

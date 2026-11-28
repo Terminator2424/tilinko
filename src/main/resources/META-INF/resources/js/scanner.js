@@ -1,4 +1,4 @@
-/* Escáner de FacturaDIAN. Tres fuentes, una sola API:
+/* Escáner de Tilinko. Tres fuentes, una sola API:
  *  - lector USB / Bluetooth / 2.4G en modo teclado: se reconoce por la velocidad de tecleo.
  *  - cámara de este equipo.
  *  - celular vinculado con un QR: el celular envía los códigos al servidor y esta página los recoge.

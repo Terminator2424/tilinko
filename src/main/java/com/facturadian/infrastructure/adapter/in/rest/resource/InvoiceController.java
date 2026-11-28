@@ -149,7 +149,7 @@ public class InvoiceController {
     @Operation(summary = "Marcar como pagada", description = "Cambia el estado de Emitida a Pagada")
     public Response pay(@PathParam("id") Long id, @FormParam("metodo") String metodo, @FormParam("recibido") String recibido) {
         try {
-            invoiceUseCase.markAsPaid(id, metodo, parseMoney(recibido));
+            invoiceUseCase.markAsPaid(id, metodo, parseMoney(recibido), identity.getPrincipal().getName());
             return redirect("/facturas/" + id, "La factura fue marcada como pagada.", null);
         } catch (BusinessException e) {
             return redirect("/facturas/" + id, null, e.getMessage());
@@ -159,9 +159,9 @@ public class InvoiceController {
     @POST
     @Path("/{id}/anular")
     @Operation(summary = "Anular factura", description = "Cambia el estado a Anulada (no aplica a facturas pagadas)")
-    public Response cancel(@PathParam("id") Long id) {
+    @RolesAllowed("admin") public Response cancel(@PathParam("id") Long id) {
         try {
-            invoiceUseCase.cancelInvoice(id);
+            invoiceUseCase.cancelInvoice(id, identity.getPrincipal().getName());
             return redirect("/facturas/" + id, "La factura fue anulada.", null);
         } catch (BusinessException e) {
             return redirect("/facturas/" + id, null, e.getMessage());

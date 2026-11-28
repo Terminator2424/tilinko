@@ -7,7 +7,7 @@ set "P=target\paquete\FacturaDIAN"
 mkdir "%P%\app"
 xcopy "target\quarkus-app" "%P%\app" /e /i /q /y >nul
 if errorlevel 1 goto error
-for %%f in (Iniciar_FacturaDIAN.bat Iniciar.ps1 Respaldo.ps1 Restaurar.ps1 Restaurar.bat LEEME_PRIMERO.txt .env.example) do (
+for %%f in (Iniciar_Tilinko.bat Iniciar.ps1 Respaldo.ps1 Restaurar.ps1 Restaurar.bat LEEME_PRIMERO.txt .env.example) do (
   copy "%%f" "%P%\" >nul
   if errorlevel 1 goto error
 )

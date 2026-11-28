@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title FacturaDIAN - NO CIERRE ESTA VENTANA
+title Tilinko - NO CIERRE ESTA VENTANA
 cd /d "%~dp0"
 powershell -NoProfile -Command "try{(New-Object Net.Sockets.TcpClient('127.0.0.1',8080)).Close();exit 0}catch{exit 1}"
 if not errorlevel 1 (
@@ -19,11 +19,11 @@ findstr /r /c:"^ADMIN_PASSWORD=." ".env" >nul
 if errorlevel 1 goto sinclave
 if not exist "%USERPROFILE%\FacturaDIAN" mkdir "%USERPROFILE%\FacturaDIAN"
 copy /y ".env" "%USERPROFILE%\FacturaDIAN\.env" >nul
-echo Abriendo FacturaDIAN. El navegador se abrira solo...
+echo Abriendo Tilinko. El navegador se abrira solo...
 echo Para apagar el programa, cierre esta ventana.
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Iniciar.ps1"
 echo.
-echo FacturaDIAN se detuvo. Tome una foto de esta ventana y envie la a soporte.
+echo Tilinko se detuvo. Tome una foto de esta ventana y envie la a soporte.
 pause
 exit /b 1
 

@@ -44,7 +44,7 @@ public class PdfGeneratorAdapter implements PdfGeneratorPort {
             PdfWriter.getInstance(document, out);
             document.open();
 
-            Paragraph title = new Paragraph("FACTURA ELECTRÓNICA DE VENTA", TITLE);
+            Paragraph title = new Paragraph("COMPROBANTE DE VENTA", TITLE);
             title.setAlignment(Element.ALIGN_CENTER);
             document.add(title);
             Paragraph number = new Paragraph("N° " + invoice.getInvoiceNumber(), SUBTITLE);
@@ -90,7 +90,7 @@ public class PdfGeneratorAdapter implements PdfGeneratorPort {
             addTotalRow(totals, "TOTAL A PAGAR", money(invoice.getTotal()), true);
             document.add(totals);
 
-            Paragraph footer = new Paragraph("Documento generado por FacturaDIAN.", SMALL);
+            Paragraph footer = new Paragraph("Documento generado por Tilinko.", SMALL);
             footer.setSpacingBefore(25);
             document.add(footer);
 
@@ -151,7 +151,7 @@ public class PdfGeneratorAdapter implements PdfGeneratorPort {
             addTotalRow(totals, "TOTAL FACTURADO", money(summary.getTotal()), true);
             document.add(totals);
 
-            Paragraph footer = new Paragraph("Las facturas anuladas se listan pero no suman en los totales. Generado por FacturaDIAN.", SMALL);
+            Paragraph footer = new Paragraph("Las facturas anuladas se listan pero no suman en los totales. Generado por Tilinko.", SMALL);
             footer.setSpacingBefore(25);
             document.add(footer);
 

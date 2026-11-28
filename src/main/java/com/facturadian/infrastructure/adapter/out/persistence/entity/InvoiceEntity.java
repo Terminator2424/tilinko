@@ -46,7 +46,7 @@ public class InvoiceEntity {
     private BigDecimal reteIva;
 
     @Column(precision = 14, scale = 2)
-    private BigDecimal total; @Column(name = "payment_method", length = 20) private String paymentMethod; @Column(name = "amount_received", precision = 14, scale = 2) private BigDecimal amountReceived; @Column(name = "paid_date") private LocalDate paidDate;
+    private BigDecimal total; @Column(name = "payment_method", length = 20) private String paymentMethod; @Column(name = "amount_received", precision = 14, scale = 2) private BigDecimal amountReceived; @Column(name = "paid_date") private LocalDate paidDate; @Column(name = "status_by", length = 20) private String statusBy; @Column(name = "status_at") private java.time.LocalDateTime statusAt;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -68,6 +68,6 @@ public class InvoiceEntity {
     public void setIva(BigDecimal iva) { this.iva = iva; }
     public BigDecimal getReteIva() { return reteIva; }
     public void setReteIva(BigDecimal reteIva) { this.reteIva = reteIva; }
-    public BigDecimal getTotal() { return total; } public LocalDate getPaidDate() { return paidDate; } public void setPaidDate(LocalDate v) { this.paidDate = v; } public String getPaymentMethod() { return paymentMethod; } public void setPaymentMethod(String m) { this.paymentMethod = m; } public BigDecimal getAmountReceived() { return amountReceived; } public void setAmountReceived(BigDecimal v) { this.amountReceived = v; }
+    public BigDecimal getTotal() { return total; } public String getStatusBy() { return statusBy; } public void setStatusBy(String v) { this.statusBy = v; } public java.time.LocalDateTime getStatusAt() { return statusAt; } public void setStatusAt(java.time.LocalDateTime v) { this.statusAt = v; } public LocalDate getPaidDate() { return paidDate; } public void setPaidDate(LocalDate v) { this.paidDate = v; } public String getPaymentMethod() { return paymentMethod; } public void setPaymentMethod(String m) { this.paymentMethod = m; } public BigDecimal getAmountReceived() { return amountReceived; } public void setAmountReceived(BigDecimal v) { this.amountReceived = v; }
     public void setTotal(BigDecimal total) { this.total = total; }
 }

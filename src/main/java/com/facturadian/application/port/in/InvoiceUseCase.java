@@ -13,8 +13,8 @@ public interface InvoiceUseCase {
 
     Invoice createInvoice(Long clientId, List<ItemRequest> items, String issuedByUsername);
     Invoice addItem(Long invoiceId, ItemRequest item);
-    Invoice markAsPaid(Long invoiceId, String method, java.math.BigDecimal received);
-    Invoice cancelInvoice(Long invoiceId);
+    Invoice markAsPaid(Long invoiceId, String method, java.math.BigDecimal received, String user);
+    Invoice cancelInvoice(Long invoiceId, String user);
     Invoice getInvoice(Long invoiceId);
     List<Invoice> listInvoices(InvoiceStatus status); // status null = todas
     SalesSummary getSalesSummary(LocalDate from, LocalDate to);

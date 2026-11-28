@@ -1,8 +1,8 @@
-FACTURADIAN - COMO EMPEZAR
+TILINKO - COMO EMPEZAR
 
 No necesita instalar nada.
 1. Clic derecho en el ZIP > Extraer todo.
-2. Doble clic en Iniciar_FacturaDIAN.bat.
+2. Doble clic en Iniciar_Tilinko.bat.
 3. La primera vez escriba su clave despues de ADMIN_PASSWORD=
    (10 a 72 caracteres, mayuscula, minuscula, numero y simbolo,
    sin la palabra "admin"). Guarde y cierre.
