@@ -6,11 +6,13 @@ import java.math.BigDecimal;
 /** Producto del catálogo. El cajero lo encuentra por código de barras o por nombre. */
 public class Product {
     public static final BigDecimal MAX_PRICE = new BigDecimal("10000000000");
+    public static final int MAX_CATEGORY_LENGTH = 40;
 
     private Long id;
     private String code;
     private String name;
     private BigDecimal unitPrice;
+    private String category;
     private boolean active = true;
 
     public Product() {}
@@ -46,6 +48,37 @@ public class Product {
         if (unitPrice.compareTo(MAX_PRICE) > 0) {
             throw new BusinessException("El precio supera el máximo permitido.");
         }
+        if (category != null) {
+            category = category.trim();
+            if (category.isEmpty()) {
+                category = null;
+            } else if (!ProductCategories.isValid(category)) {
+                throw new BusinessException("Elige una categoría de la lista.");
+            }
+        }
+    }
+
+    /**
+     * Si el código parece un código de barras (EAN-8, UPC-A, EAN-13 o GTIN-14), comprueba el dígito
+     * verificador. Se usa solo al registrar, para no romper productos que ya existen.
+     */
+    public void validateBarcodeChecksum() {
+        if (code != null && code.matches("\\d{8}|\\d{12,14}") && !hasValidCheckDigit(code)) {
+            throw new BusinessException("El código de barras no es válido (el dígito verificador no coincide). "
+                    + "Revisa que esté completo.");
+        }
+    }
+
+    static boolean hasValidCheckDigit(String digits) {
+        int len = digits.length();
+        int sum = 0;
+        for (int i = 0; i < len - 1; i++) {
+            int d = digits.charAt(i) - '0';
+            int posFromRight = len - 1 - i;
+            sum += (posFromRight % 2 == 1) ? d * 3 : d;
+        }
+        int check = (10 - sum % 10) % 10;
+        return check == digits.charAt(len - 1) - '0';
     }
 
     public void toggleActive() {
@@ -60,6 +93,8 @@ public class Product {
     public void setName(String name) { this.name = name; }
     public BigDecimal getUnitPrice() { return unitPrice; }
     public void setUnitPrice(BigDecimal unitPrice) { this.unitPrice = unitPrice; }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
     public boolean isActive() { return active; }
     public void setActive(boolean active) { this.active = active; }
 }

@@ -17,4 +17,7 @@ public interface UserUseCase {
 
     /** Para sesiones ya iniciadas: devuelve el usuario si existe y no está bloqueado. */
     Optional<AppUser> findActiveUser(String username);
+
+    /** Cambia la clave de la cuenta con ese correo (aplica la política de contraseñas y desbloquea la cuenta). */
+    void changePasswordByEmail(String email, String newPassword, String confirm);
 }

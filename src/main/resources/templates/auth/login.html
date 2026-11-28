@@ -11,7 +11,7 @@
 </head>
 <body class="rc-body">
 <div class="rc-bg" aria-hidden="true">Factura.</div>
-<main class="rc-machine" id="rc-machine" data-greeting="BIENVENIDO" data-state="{#if error}error{#else if registered}ok{#else}idle{/if}">
+<main class="rc-machine" id="rc-machine" data-greeting="BIENVENIDO" data-state="{#if error}error{#else if registered}ok{#else if reset}ok{#else}idle{/if}">
     <div class="rc-tag left" aria-hidden="true"><b>19%</b><small>IVA</small></div>
     <div class="rc-tag right" aria-hidden="true"><b>15%</b><small>ReteIVA</small></div>
 
@@ -41,6 +41,9 @@
             {#if registered}
             <div class="rc-stamp ok">CUENTA CREADA</div>
             {/if}
+            {#if reset}
+            <div class="rc-stamp ok">CLAVE NUEVA</div>
+            {/if}
 
             <div class="rc-head">
                 <div class="rc-brand">Factura<em>DIAN</em></div>
@@ -57,10 +60,13 @@
                 {#if registered}
                 <p class="rc-msg" role="status">Cuenta creada con &eacute;xito. Ya puedes ingresar.</p>
                 {/if}
+                {#if reset}
+                <p class="rc-msg" role="status">Contrase&ntilde;a actualizada. Ya puedes ingresar con la nueva.</p>
+                {/if}
                 <div class="rc-field">
-                    <label for="username">CAJERO</label>
-                    <input type="text" id="username" name="j_username" maxlength="20" autocomplete="username"
-                           autofocus required placeholder="tu_usuario" data-lcd="CAJERO">
+                    <label for="username">USUARIO O CORREO</label>
+                    <input type="text" id="username" name="j_username" maxlength="120" autocomplete="username"
+                           autofocus required placeholder="usuario o correo" data-lcd="CAJERO">
                 </div>
                 <div class="rc-field">
                     <label for="password">CLAVE</label>
@@ -78,6 +84,7 @@
             </form>
 
             <div class="rc-bars" aria-hidden="true"></div>
+            <p class="rc-alt"><a href="/olvide">&iquest;Olvidaste tu contrase&ntilde;a?</a></p>
             <p class="rc-alt">&iquest;Sin cuenta? <a href="/registro">Abrir una</a></p>
             <p class="rc-thanks">Gracias por su compra &middot; U. Santo Tom&aacute;s</p>
         </div>

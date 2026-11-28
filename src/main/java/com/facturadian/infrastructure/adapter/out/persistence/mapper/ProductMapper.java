@@ -13,6 +13,7 @@ public final class ProductMapper {
         p.setCode(e.getCode());
         p.setName(e.getName());
         p.setUnitPrice(e.getUnitPrice());
+        p.setCategory(e.getCategory());
         p.setActive(e.isActive());
         return p;
     }
@@ -24,6 +25,7 @@ public final class ProductMapper {
         e.setCode(d.getCode());
         e.setName(d.getName());
         e.setUnitPrice(d.getUnitPrice());
+        e.setCategory(d.getCategory());
         e.setActive(d.isActive());
         return e;
     }

@@ -1,0 +1,47 @@
+FACTURADIAN - COMO EMPEZAR
+
+Antes de todo: descomprima el ZIP (clic derecho > Extraer todo).
+
+PASO 1. Instalar los programas (una sola vez)
+  - Java 17 o superior: https://adoptium.net
+  - XAMPP: https://www.apachefriends.org  (instalar en C:\xampp)
+
+PASO 2. Configurar (una sola vez)
+  - Abra "Iniciar_FacturaDIAN.bat". La primera vez se abre el Bloc de notas.
+  - Escriba su clave despues de ADMIN_PASSWORD=
+    (10 a 72 caracteres, con mayuscula, minuscula, numero y simbolo;
+     no puede contener la palabra "admin")
+  - Si su MySQL tiene clave, escribala en DB_PASSWORD.
+  - Guarde y cierre el Bloc de notas.
+
+PASO 3. Abrir el programa (cada dia)
+  - Doble clic en "Iniciar_FacturaDIAN.bat".
+  - Espere a que se abra el navegador. Usuario: admin
+  - NO cierre la ventana negra mientras este vendiendo.
+
+CORREO PARA RECUPERAR CONTRASENAS (opcional)
+  1. En su cuenta de Google active "Verificacion en 2 pasos".
+  2. Busque "Contrasenas de aplicaciones" y cree una.
+  3. Escriba en ".env":
+        MAIL_USERNAME=sucorreo@gmail.com
+        MAIL_PASSWORD=las16letrassinespacios
+        MAIL_PORT=465
+        MAIL_SSL=true
+        MAIL_STARTTLS=DISABLED
+  4. Cierre la ventana negra y vuelva a abrir el programa.
+  No comparta el archivo ".env" con nadie.
+
+USAR EL CELULAR COMO ESCANER
+  - El PC y el celular en el mismo Wi-Fi (marcado como red "Privada").
+  - La primera vez, acepte el permiso de Windows.
+  - En el PC pulse "Conectar celular" y escanee el QR.
+  - Tanto el PC como el celular pueden avisar "La conexion no es
+    privada": pulse "Avanzado" y "Continuar".
+
+SI ALGO FALLA
+  - "No se pudo encender la base de datos": abra XAMPP, pulse Start
+    en MySQL y vuelva a intentar.
+  - El celular dice "La conexion no es privada": ocurre porque el
+    certificado es de su propio computador. Verifique que la direccion
+    sea la que muestra su PC, pulse "Avanzado" y "Continuar".
+    El celular y el PC deben estar en el mismo Wi-Fi.

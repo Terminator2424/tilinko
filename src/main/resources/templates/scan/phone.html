@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Escáner del celular | FacturaDIAN</title>
+    <link rel="stylesheet" href="/css/phone-scan.css">
+</head>
+<body>
+<main class="ps" id="ps" data-token="{token}" data-valid="{valid}">
+    <header class="ps-head">
+        <span class="ps-logo">Factura<em>DIAN</em></span>
+        <span class="ps-tag">Escáner del celular</span>
+    </header>
+
+    <p class="ps-status" id="ps-status" role="status" aria-live="polite">Toca «Iniciar escáner» para abrir la cámara.</p>
+
+    {#include partials/csrf /}
+    <section class="ps-live" id="ps-live">
+        <div class="ps-view" id="ps-view"></div>
+        <div class="ps-row">
+            <button type="button" class="ps-btn" id="ps-start">Iniciar escáner</button>
+            <button type="button" class="ps-btn is-light" id="ps-torch" hidden>Linterna</button>
+        </div>
+
+        <div class="ps-result" id="ps-result" aria-live="polite">Aquí verás el último producto leído.</div>
+
+        <div class="ps-manualbox">
+            <label for="ps-manual">¿No lee el código? Escríbelo:</label>
+            <div class="ps-row">
+                <input type="text" id="ps-manual" maxlength="64" autocomplete="off" inputmode="text" placeholder="Código de barras">
+                <button type="button" class="ps-btn" id="ps-send">Enviar</button>
+            </div>
+        </div>
+
+        <ul class="ps-list" id="ps-list" aria-label="Últimas lecturas"></ul>
+    </section>
+</main>
+
+<script src="/js/html5-qrcode.min.js"></script>
+<script src="/js/barcode-engine.js?v=2"></script>
+<script src="/js/phone-scan.js?v=2"></script>
+</body>
+</html>
