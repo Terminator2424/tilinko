@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recuperar contrase&ntilde;a &middot; FacturaDIAN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/receipt.css">
+</head>
+<body class="rc-body">
+<div class="rc-bg" aria-hidden="true">Factura.</div>
+<main class="rc-machine" id="rc-machine" data-greeting="RECUPERAR CLAVE" data-state="{#if sent}ok{#else}idle{/if}">
+    <div class="rc-tag left" aria-hidden="true"><b>30</b><small>Minutos</small></div>
+    <div class="rc-tag right" aria-hidden="true"><b>1 uso</b><small>Enlace</small></div>
+
+    <div class="rc-reg">
+        <div class="rc-reg-top">
+            <span class="rc-plate">CAJA &middot; 01</span>
+            <span class="rc-leds" aria-hidden="true"><i class="g"></i><i class="a"></i><i class="r"></i></span>
+        </div>
+        <div class="rc-lcd" role="status" aria-live="polite">
+            <span class="rc-lcd-1 rc-caret" id="rc-l1">&gt; RECUPERAR CLAVE</span>
+            <span class="rc-lcd-2" id="rc-l2">--:--:--</span>
+        </div>
+        <div class="rc-pad" aria-hidden="true">
+            <span class="rc-k" data-k="1">1</span><span class="rc-k" data-k="2">2</span><span class="rc-k" data-k="3">3</span>
+            <span class="rc-k" data-k="4">4</span><span class="rc-k" data-k="5">5</span><span class="rc-k" data-k="6">6</span>
+            <span class="rc-k" data-k="7">7</span><span class="rc-k" data-k="8">8</span><span class="rc-k" data-k="9">9</span>
+            <span class="rc-k" data-k="0">0</span><span class="rc-k" data-k="00">00</span><span class="rc-k c" data-k="C">C</span>
+        </div>
+        <div class="rc-slot" aria-hidden="true"></div>
+    </div>
+
+    <div class="rc-out">
+        <div class="rc-ticket">
+            {#if sent}
+            <div class="rc-stamp ok">ENVIADO</div>
+            {/if}
+
+            <div class="rc-head">
+                <div class="rc-brand">Factura<em>DIAN</em></div>
+                <p class="rc-sub">Recuperar contrase&ntilde;a &middot; Tunja</p>
+            </div>
+            <div class="rc-rule"></div>
+            <div class="rc-meta"><span id="rc-date">--/--/---- --:--</span><span id="rc-no">No. 000000</span></div>
+            <div class="rc-rule"></div>
+
+            {#if sent}
+            <div class="rc-form">
+                <p class="rc-msg" role="status">Si ese correo est&aacute; registrado, te enviamos un enlace para crear una clave nueva. Revisa tu bandeja de entrada y la carpeta de spam. El enlace vale 30 minutos y solo se puede usar una vez.</p>
+                <p class="rc-hint">Si eres el administrador, tu clave se cambia en el archivo .env (ADMIN_PASSWORD).</p>
+            </div>
+            {#else}
+            <form method="post" action="/olvide" class="rc-form">
+{#include partials/csrf /}
+                <p class="rc-hint">Escribe el correo con el que abriste tu cuenta de cajero.</p>
+                <div class="rc-field">
+                    <label for="email">CORREO</label>
+                    <input type="email" id="email" name="email" maxlength="120" autocomplete="email"
+                           autofocus required placeholder="correo@ejemplo.com" data-lcd="CORREO">
+                </div>
+
+                <div class="rc-rule"></div>
+                <div class="rc-row"><span>1 x Enlace de recuperaci&oacute;n</span><span class="rc-lead"></span><span>$0</span></div>
+                <div class="rc-row total"><span>TOTAL A PAGAR</span><span class="rc-lead"></span><span>$0</span></div>
+                <button type="submit" class="rc-btn">Enviar enlace &rarr;</button>
+            </form>
+            {/if}
+
+            <div class="rc-bars" aria-hidden="true"></div>
+            <p class="rc-alt"><a href="/login">Volver al ingreso</a></p>
+            <p class="rc-thanks">Gracias por su compra &middot; U. Santo Tom&aacute;s</p>
+        </div>
+    </div>
+</main>
+
+<div class="rc-tape" aria-hidden="true">
+    <div class="rc-tape-track">
+        <span>&#9679; RECUPERAR CLAVE &#9679; ENLACE DE UN SOLO USO &#9679; VALE 30 MINUTOS &#9679; GRACIAS POR SU COMPRA</span>
+        <span>&#9679; RECUPERAR CLAVE &#9679; ENLACE DE UN SOLO USO &#9679; VALE 30 MINUTOS &#9679; GRACIAS POR SU COMPRA</span>
+        <span>&#9679; RECUPERAR CLAVE &#9679; ENLACE DE UN SOLO USO &#9679; VALE 30 MINUTOS &#9679; GRACIAS POR SU COMPRA</span>
+        <span>&#9679; RECUPERAR CLAVE &#9679; ENLACE DE UN SOLO USO &#9679; VALE 30 MINUTOS &#9679; GRACIAS POR SU COMPRA</span>
+    </div>
+</div>
+<script src="/js/receipt.js"></script>
+</body>
+</html>

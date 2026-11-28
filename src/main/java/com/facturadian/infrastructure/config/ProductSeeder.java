@@ -8,7 +8,7 @@ import jakarta.enterprise.event.Observes;
 import jakarta.inject.Inject;
 import java.math.BigDecimal;
 
-/** Carga un catálogo de ejemplo al iniciar, solo si no hay productos. */
+/** Carga un catálogo de ejemplo al iniciar, solo si no hay productos. Los códigos son EAN-13 válidos. */
 @ApplicationScoped
 public class ProductSeeder {
 
@@ -21,24 +21,36 @@ public class ProductSeeder {
         if (!products.listProducts().isEmpty()) {
             return;
         }
-        add("Portátil Lenovo", "2500000");
-        add("Mouse inalámbrico", "45000");
-        add("Teclado mecánico", "180000");
-        add("Taladro percutor", "320000");
-        add("Caja de tornillos x100", "18500");
-        add("Resma de papel carta", "14000");
-        add("Libro de contabilidad", "38000");
-        add("Libreta de apuntes", "6500");
-        add("Lima triangular", "12000");
-        add("Lijadora orbital", "210000");
-        add("Lápiz HB x12", "9000");
-        add("Cuaderno cuadriculado", "8500");
-        add("Hosting anual", "600000");
-        add("Dominio .com", "55000");
+        add("Portátil Lenovo", "2500000", "Tecnología y electrónica");
+        add("Mouse inalámbrico", "45000", "Tecnología y electrónica");
+        add("Teclado mecánico", "180000", "Tecnología y electrónica");
+        add("Taladro percutor", "320000", "Ferretería y construcción");
+        add("Caja de tornillos x100", "18500", "Ferretería y construcción");
+        add("Resma de papel carta", "14000", "Papelería y útiles");
+        add("Libro de contabilidad", "38000", "Papelería y útiles");
+        add("Libreta de apuntes", "6500", "Papelería y útiles");
+        add("Lima triangular", "12000", "Ferretería y construcción");
+        add("Lijadora orbital", "210000", "Ferretería y construcción");
+        add("Lápiz HB x12", "9000", "Papelería y útiles");
+        add("Cuaderno cuadriculado", "8500", "Papelería y útiles");
+        add("Hosting anual", "600000", "Servicios");
+        add("Dominio .com", "55000", "Servicios");
     }
 
-    private void add(String name, String price) {
+    private void add(String name, String price, String category) {
         n++;
-        products.createProduct(new Product("770100000" + String.format("%04d", n), name, new BigDecimal(price)));
+        String base = "77010000" + String.format("%04d", n); // 12 dígitos
+        Product p = new Product(base + checkDigit(base), name, new BigDecimal(price));
+        p.setCategory(category);
+        products.createProduct(p);
+    }
+
+    private static int checkDigit(String twelveDigits) {
+        int sum = 0;
+        for (int i = 0; i < twelveDigits.length(); i++) {
+            int d = twelveDigits.charAt(i) - '0';
+            sum += (i % 2 == 0) ? d : d * 3;
+        }
+        return (10 - sum % 10) % 10;
     }
 }

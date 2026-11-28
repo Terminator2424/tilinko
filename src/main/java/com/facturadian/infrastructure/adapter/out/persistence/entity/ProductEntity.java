@@ -19,6 +19,9 @@ public class ProductEntity {
     @Column(name = "unit_price", nullable = false, precision = 14, scale = 2)
     private BigDecimal unitPrice;
 
+    @Column(length = 40)
+    private String category;
+
     @Column(nullable = false)
     private boolean active = true;
 
@@ -30,6 +33,8 @@ public class ProductEntity {
     public void setName(String name) { this.name = name; }
     public BigDecimal getUnitPrice() { return unitPrice; }
     public void setUnitPrice(BigDecimal unitPrice) { this.unitPrice = unitPrice; }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
     public boolean isActive() { return active; }
     public void setActive(boolean active) { this.active = active; }
 }

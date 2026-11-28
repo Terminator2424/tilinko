@@ -78,7 +78,10 @@ public class UserService implements UserUseCase {
             hasher.matches("x", dummyHash);
             return Optional.empty();
         }
-        Optional<AppUser> found = repository.findByUsername(username.trim().toLowerCase());
+        String identifier = username.trim().toLowerCase();
+        Optional<AppUser> found = identifier.contains("@")
+                ? repository.findByEmail(identifier)
+                : repository.findByUsername(identifier);
         if (found.isEmpty()) {
             hasher.matches(password, dummyHash);
             return Optional.empty();
@@ -119,6 +122,17 @@ public class UserService implements UserUseCase {
         admin.registerSuccessfulLogin();
         repository.save(admin);
         return true;
+    }
+
+    @Override
+    public void changePasswordByEmail(String email, String newPassword, String confirm) {
+        String mail = email == null ? "" : email.trim().toLowerCase();
+        AppUser user = repository.findByEmail(mail)
+                .orElseThrow(() -> new BusinessException("No se encontró la cuenta."));
+        validatePassword(newPassword, confirm, user.getUsername());
+        user.setPasswordHash(hasher.hash(newPassword));
+        user.registerSuccessfulLogin();
+        repository.save(user);
     }
 
     private void validatePassword(String password, String confirm, String username) {

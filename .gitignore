@@ -31,3 +31,6 @@ hs_err_pid*
 
 # Herramientas de VS Code
 .github/modernize/
+certs/
+
+.backup-*/

@@ -73,6 +73,7 @@
       qin.type = 'number'; qin.name = 'quantity'; qin.className = 'rg-in';
       qin.min = 1; qin.max = MAX_QTY; qin.value = l.qty;
       qin.setAttribute('aria-label', 'Cantidad de ' + l.name);
+      qin.setAttribute('data-scan-strip', '');
       qin.addEventListener('input', function () {
         var v = parseInt(qin.value, 10);
         l.qty = v > 0 ? Math.min(v, MAX_QTY) : 0;
@@ -173,10 +174,36 @@
   });
   q.addEventListener('blur', function () { setTimeout(hideList, 150); });
 
+  /* Escáner: lector físico, cámara de este equipo o celular vinculado */
+  function lookupExact(code, done) {
+    fetch('/barcode/' + encodeURIComponent(code) + '?external=false', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (data) {
+        done(data && data.exists && data.product && data.product.active ? data.product : null);
+      })
+      .catch(function () { done(null); });
+  }
+  function onScanned(code) {
+    clearTimeout(timer);
+    seq++;
+    hideList();
+    q.value = '';
+    lookupExact(code, function (p) {
+      if (p) { pick(p); }
+      else { msg('El c\u00f3digo ' + code + ' no est\u00e1 en el cat\u00e1logo o est\u00e1 inactivo. P\u00eddele al administrador que lo registre.'); }
+    });
+  }
+  q.setAttribute('data-scan-strip', '');
+  if (window.FDScanner) {
+    FDScanner.onScan(onScanned);
+    FDScanner.mountDock(q.closest('.rg-field') || q.parentNode, { continuous: true });
+  }
+
   /* Buscador de clientes por NIT / CC o nombre */
   var cq = document.getElementById('client-q');
   sel.addEventListener('change', calc);
   if (cq) {
+    cq.setAttribute('data-scan-strip', '');
     var all = Array.prototype.slice.call(sel.options, 1).map(function (o) {
       return { o: o, t: o.textContent.toLowerCase() };
     });
