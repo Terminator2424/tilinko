@@ -41,6 +41,15 @@ if ($ip) {
     }
   }
 }
+if ($puerto -eq 8443) {
+  Write-Host ''
+  Write-Host "PARA CONECTAR OTRA CAJA, escriba en su navegador:  https://${ip}:8443" -ForegroundColor Green
+  Write-Host ''
+  if (Get-NetConnectionProfile | Where-Object NetworkCategory -eq 'Public') {
+    Write-Warning 'Hay una red marcada como PUBLICA: las otras cajas y el celular podrian no conectar.'
+    Write-Warning 'Si es la red propia de la tienda: Configuracion > Red e Internet > su red > Red privada.'
+  }
+}
 if ($puerto -eq 8080) { Write-Warning 'Modo solo computador: el celular no esta disponible.' }
 
 # Abre el navegador cuando la app responda
