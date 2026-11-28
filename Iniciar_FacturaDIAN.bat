@@ -8,6 +8,7 @@ if not errorlevel 1 (
   exit /b 0
 )
 if not exist "app\quarkus-run.jar" goto sinapp
+if not exist ".env" if exist "%USERPROFILE%\FacturaDIAN\.env" copy "%USERPROFILE%\FacturaDIAN\.env" ".env" >nul
 if not exist ".env" copy ".env.example" ".env" >nul
 findstr /r /c:"^ADMIN_PASSWORD=." ".env" >nul
 if errorlevel 1 (
@@ -16,6 +17,8 @@ if errorlevel 1 (
 )
 findstr /r /c:"^ADMIN_PASSWORD=." ".env" >nul
 if errorlevel 1 goto sinclave
+if not exist "%USERPROFILE%\FacturaDIAN" mkdir "%USERPROFILE%\FacturaDIAN"
+copy /y ".env" "%USERPROFILE%\FacturaDIAN\.env" >nul
 echo Abriendo FacturaDIAN. El navegador se abrira solo...
 echo Para apagar el programa, cierre esta ventana.
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Iniciar.ps1"

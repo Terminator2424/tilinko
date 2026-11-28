@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tirilla {invoice.invoiceNumber}</title>
+<style>
+  @page { margin: 0; }
+  body { width: {#if narrow}48mm{#else}72mm{/if}; margin: 0 auto; padding: 2mm; font-family: monospace; font-size: {#if narrow}10px{#else}12px{/if}; color: #000; }
+  h1, .c { text-align: center; margin: 2px 0; }
+  h1 { font-size: 1.3em; }
+  .f { display: flex; justify-content: space-between; gap: 4px; }
+  hr { border: 0; border-top: 1px dashed #000; }
+  @media print { button { display: none; } }
+</style>
+</head>
+<body>
+<h1>FacturaDIAN</h1>
+<div class="c">Comprobante {invoice.invoiceNumber}</div>
+<div class="c">{invoice.issueDate}</div>
+<div>Cajero: {invoice.issuedByName}</div>
+<div>Cliente: {invoice.client.name}</div>
+<div>NIT: {invoice.client.nit}</div>
+<hr>
+{#for item in invoice.items}
+<div>{item.productName}</div>
+<div class="f"><span>{item.quantity} x {item.unitPrice.money}</span><span>{item.subtotal.money}</span></div>
+{/for}
+<hr>
+<div class="f"><span>Subtotal</span><span>{invoice.subtotal.money}</span></div>
+<div class="f"><span>IVA 19%</span><span>{invoice.iva.money}</span></div>
+<div class="f"><span>ReteIVA</span><span>-{invoice.reteIva.money}</span></div>
+<div class="f"><b>TOTAL</b><b>{invoice.total.money}</b></div>
+{#if invoice.paymentLabel}<div class="f"><span>Pago</span><span>{invoice.paymentLabel}</span></div>{/if}
+{#if invoice.cash}
+<div class="f"><span>Recibido</span><span>{invoice.amountReceived.money}</span></div>
+<div class="f"><span>Cambio</span><span>{invoice.changeDue.money}</span></div>
+{/if}
+<hr>
+<div class="c">{invoice.status.label}</div>
+<div class="c">No es factura electronica DIAN</div>
+<div class="c">Gracias por su compra</div>
+<p class="c"><button id="imprimir">Imprimir</button></p>
+<script src="/js/ticket.js"></script>
+</body>
+</html>

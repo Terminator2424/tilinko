@@ -86,9 +86,9 @@ public class InvoiceService implements InvoiceUseCase {
     }
 
     @Override
-    public Invoice markAsPaid(Long invoiceId) {
+    public Invoice markAsPaid(Long invoiceId, String method, java.math.BigDecimal received) {
         Invoice invoice = getInvoice(invoiceId);
-        invoice.markAsPaid();
+        invoice.pay(method, received);
         return invoiceRepository.save(invoice);
     }
 

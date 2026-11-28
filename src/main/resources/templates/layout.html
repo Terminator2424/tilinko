@@ -41,7 +41,7 @@
             <a class="rg-key" data-match="/clientes" href="/clientes">Clientes</a>
             <a class="rg-key" data-match="/productos" href="/productos">Productos</a>
             <a class="rg-key" data-match="/reportes" href="/reportes">Reportes</a>
-            {#if inject:me.admin}<a class="rg-key" data-match="/correo" href="/correo/prueba">Correo</a>{/if}
+            
             {#if inject:me.admin}<a class="rg-key" data-match="/cajeros" href="/cajeros">Cajeros</a>{/if}
             <form method="post" action="/salir" class="d-inline">
 {#include partials/csrf /}<button type="submit" class="rg-key is-dark">Salir</button></form>
