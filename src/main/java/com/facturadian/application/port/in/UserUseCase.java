@@ -19,5 +19,5 @@ public interface UserUseCase {
     Optional<AppUser> findActiveUser(String username);
 
     /** Cambia la clave de la cuenta con ese correo (aplica la política de contraseñas y desbloquea la cuenta). */
-    void changePasswordByEmail(String email, String newPassword, String confirm);
+    void changePasswordByEmail(String email, String newPassword, String confirm); java.util.List<AppUser> listCashiers(); void setCashierActive(Long id, boolean active);
 }

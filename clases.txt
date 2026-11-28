@@ -1,0 +1,1358 @@
+﻿===== C:\Users\ediso\facturadian\pom.xml =====
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.facturadian</groupId>
+    <artifactId>facturadian</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
+        <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
+        <quarkus.platform.version>3.16.4</quarkus.platform.version>
+        <compiler-plugin.version>3.13.0</compiler-plugin.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>${quarkus.platform.group-id}</groupId>
+                <artifactId>${quarkus.platform.artifact-id}</artifactId>
+                <version>${quarkus.platform.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-arc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-rest</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-rest-qute</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-rest-jackson</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-hibernate-orm-panache</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-jdbc-mariadb</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-smallrye-openapi</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-rest-csrf</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-mailer</artifactId>
+        </dependency>
+        <!-- OpenPDF: libreria usada directamente -->
+        <dependency>
+            <groupId>com.github.librepdf</groupId>
+            <artifactId>openpdf</artifactId>
+            <version>2.0.3</version>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-elytron-security-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-security</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>${quarkus.platform.group-id}</groupId>
+                <artifactId>quarkus-maven-plugin</artifactId>
+                <version>${quarkus.platform.version}</version>
+                <extensions>true</extensions>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build</goal>
+                            <goal>generate-code</goal>
+                            <goal>generate-code-tests</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${compiler-plugin.version}</version>
+                <configuration>
+                    <parameters>true</parameters>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+===== C:\Users\ediso\facturadian\src\main\resources\application.properties =====
+# Base de datos MariaDB (el "MySQL" de XAMPP).
+# Por defecto usa root sin clave. Para otro usuario, crea un archivo .env con DB_USER y DB_PASSWORD (ver README).
+quarkus.datasource.db-kind=mariadb
+quarkus.datasource.username=${DB_USER:root}
+quarkus.datasource.password=${DB_PASSWORD:}
+quarkus.datasource.jdbc.url=jdbc:mariadb://127.0.0.1:3306/facturadian?createDatabaseIfNotExist=true
+quarkus.datasource.db-version=10.4.0
+
+# Hibernate: crea y actualiza las tablas solo (equivale a schema-management.strategy=update en Quarkus recientes)
+quarkus.hibernate-orm.database.generation=update
+
+# Solo accesible desde este computador
+quarkus.http.host=127.0.0.1
+quarkus.http.limits.max-body-size=1M
+
+# Login por formulario
+quarkus.http.auth.form.enabled=true
+quarkus.http.auth.form.login-page=/login
+quarkus.http.auth.form.error-page=/login?error=true
+quarkus.http.auth.form.landing-page=/facturas
+quarkus.http.auth.form.cookie-name=facturadian-session
+quarkus.http.auth.form.http-only-cookie=true
+quarkus.http.auth.form.cookie-same-site=strict
+quarkus.http.auth.form.timeout=PT30M
+quarkus.http.auth.form.new-cookie-interval=PT1M
+
+# Llave de sesión fija SOLO en desarrollo. En producción se genera una aleatoria en cada arranque.
+%dev.quarkus.http.auth.session.encryption-key=facturadian-dev-llave-local-2026-xk39
+
+# Usuario de demostración (solo en desarrollo): demo / Fact2026*Dian
+%dev.app.seed-demo-user=true
+
+# Rutas públicas y rutas protegidas
+quarkus.http.auth.permission.publico.paths=/login,/olvide,/restablecer,/css/*,/js/*,/favicon.ico,/m/*
+quarkus.http.auth.permission.publico.policy=permit
+quarkus.http.auth.permission.privado.paths=/*
+quarkus.http.auth.permission.privado.policy=authenticated
+
+# Cabeceras de seguridad
+quarkus.http.header."X-Content-Type-Options".value=nosniff
+quarkus.http.header."X-Frame-Options".value=DENY
+quarkus.http.header."Referrer-Policy".value=same-origin
+quarkus.http.header."Permissions-Policy".value=geolocation=(), camera=(self), microphone=()
+
+# Swagger UI en /q/swagger-ui y documento en /q/openapi
+quarkus.swagger-ui.always-include=false
+quarkus.smallrye-openapi.info-title=FacturaDIAN
+quarkus.smallrye-openapi.info-version=1.0.0
+quarkus.smallrye-openapi.info-description=Facturación electrónica de venta con reglas de IVA y ReteIVA
+
+# Qute
+quarkus.qute.strict-rendering=false
+
+# Administrador unico (dueno de la tienda). Su clave se define en .env con ADMIN_PASSWORD.
+# En produccion, sin ADMIN_PASSWORD no se crea el administrador.
+app.admin.password=${ADMIN_PASSWORD:}
+%dev.app.admin.password=${ADMIN_PASSWORD:Tienda2026*Dian}
+
+# Sugerencias de nombre al registrar un producto nuevo (Open Food Facts). Todo es opcional:
+# sin internet la app funciona igual. Variables de entorno: APP_LOOKUP_ENABLED, APP_LOOKUP_CONTACT, APP_LOOKUP_TIMEOUT_MS
+# app.lookup.enabled=true
+# app.lookup.contact=tu-correo@ejemplo.com
+# app.lookup.timeout-ms=3000
+
+# Correo saliente (recuperacion de contrasena). Las credenciales van en .env: MAIL_USERNAME, MAIL_PASSWORD
+# Opcionales: MAIL_FROM, MAIL_HOST, MAIL_PORT. MAIL_MOCK=true imprime los correos en la consola sin enviarlos.
+quarkus.mailer.host=${MAIL_HOST:smtp.gmail.com}
+quarkus.mailer.port=${MAIL_PORT:587}
+quarkus.mailer.start-tls=${MAIL_STARTTLS:REQUIRED}
+quarkus.mailer.ssl=${MAIL_SSL:false}
+quarkus.mailer.username=${MAIL_USERNAME:}
+quarkus.mailer.password=${MAIL_PASSWORD:}
+quarkus.mailer.from=${MAIL_FROM:${MAIL_USERNAME:no-reply@facturadian.local}}
+quarkus.mailer.mock=${MAIL_MOCK:false}
+quarkus.mailer.own-host-name=${MAIL_HOSTNAME:localhost}
+quarkus.mailer.auth-methods=PLAIN LOGIN 
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\application\port\out\UserRepositoryPort.java =====
+package com.facturadian.application.port.out;
+
+import com.facturadian.domain.model.AppUser;
+import java.util.Optional;
+
+public interface UserRepositoryPort {
+    AppUser save(AppUser user);
+    Optional<AppUser> findByUsername(String username);
+    Optional<AppUser> findByEmail(String email);
+    boolean existsAdmin();
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\domain\model\AppUser.java =====
+package com.facturadian.domain.model;
+
+import java.time.LocalDateTime;
+
+/** Usuario de la aplicación. Incluye la regla de bloqueo por intentos fallidos. */
+public class AppUser {
+    public static final int MAX_FAILED_ATTEMPTS = 5;
+    public static final int LOCK_MINUTES = 15;
+
+    private Long id;
+    private String username;
+    private String fullName;
+    private String email;
+    private String passwordHash;
+    private int failedAttempts;
+    private LocalDateTime lockedUntil;
+    private LocalDateTime createdAt = LocalDateTime.now();
+    private Role role = Role.CASHIER;
+
+    public boolean isLocked() {
+        return lockedUntil != null && lockedUntil.isAfter(LocalDateTime.now());
+    }
+
+    public void registerFailedAttempt() {
+        if (lockedUntil != null && !isLocked()) {
+            failedAttempts = 0;
+            lockedUntil = null;
+        }
+        failedAttempts++;
+        if (failedAttempts >= MAX_FAILED_ATTEMPTS) {
+            lockedUntil = LocalDateTime.now().plusMinutes(LOCK_MINUTES);
+        }
+    }
+
+    public void registerSuccessfulLogin() {
+        failedAttempts = 0;
+        lockedUntil = null;
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+    public String getFullName() { return fullName; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getPasswordHash() { return passwordHash; }
+    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+    public int getFailedAttempts() { return failedAttempts; }
+    public void setFailedAttempts(int failedAttempts) { this.failedAttempts = failedAttempts; }
+    public LocalDateTime getLockedUntil() { return lockedUntil; }
+    public void setLockedUntil(LocalDateTime lockedUntil) { this.lockedUntil = lockedUntil; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public Role getRole() { return role; }
+    public void setRole(Role role) { this.role = role; }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\domain\model\Role.java =====
+package com.facturadian.domain.model;
+
+/** Rol del usuario: el administrador es el dueño de la tienda (solo hay uno); los demás son cajeros. */
+public enum Role {
+    ADMIN("admin"),
+    CASHIER("cashier");
+
+    private final String key;
+
+    Role(String key) {
+        this.key = key;
+    }
+
+    public String getKey() {
+        return key;
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\in\security\CurrentUser.java =====
+package com.facturadian.infrastructure.adapter.in.security;
+
+import io.quarkus.security.identity.SecurityIdentity;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
+/** Expone el nombre del cajero a las plantillas: {inject:me.shortName}. */
+@Named("me")
+@RequestScoped
+public class CurrentUser {
+
+    @Inject
+    SecurityIdentity identity;
+
+    public String getFullName() {
+        if (identity == null || identity.isAnonymous()) {
+            return "";
+        }
+        String name = identity.getAttribute("fullName");
+        return name != null ? name : identity.getPrincipal().getName();
+    }
+
+    public boolean isAdmin() {
+        return identity != null && identity.hasRole("admin");
+    }
+
+    public boolean isCashier() {
+        return identity != null && identity.hasRole("cashier");
+    }
+
+    public String getRoleLabel() {
+        return isAdmin() ? "ADMIN" : "CAJERO";
+    }
+
+    public String getShortName() {
+        String full = getFullName().trim();
+        if (full.isEmpty()) {
+            return "INVITADO";
+        }
+        return full.split("\\s+")[0].toUpperCase();
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\in\security\UserIdentityProvider.java =====
+package com.facturadian.infrastructure.adapter.in.security;
+
+import com.facturadian.domain.model.AppUser;
+import com.facturadian.application.port.in.UserUseCase;
+import io.quarkus.security.AuthenticationFailedException;
+import io.quarkus.security.identity.AuthenticationRequestContext;
+import io.quarkus.security.identity.IdentityProvider;
+import io.quarkus.security.identity.SecurityIdentity;
+import io.quarkus.security.identity.request.UsernamePasswordAuthenticationRequest;
+import io.quarkus.security.runtime.QuarkusPrincipal;
+import io.quarkus.security.runtime.QuarkusSecurityIdentity;
+import io.smallrye.mutiny.Uni;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import java.util.Optional;
+
+/** Conecta el login de Quarkus con el caso de uso de usuarios del dominio. */
+@ApplicationScoped
+public class UserIdentityProvider implements IdentityProvider<UsernamePasswordAuthenticationRequest> {
+
+    @Inject
+    UserUseCase users;
+
+    @Override
+    public Class<UsernamePasswordAuthenticationRequest> getRequestType() {
+        return UsernamePasswordAuthenticationRequest.class;
+    }
+
+    @Override
+    public Uni<SecurityIdentity> authenticate(UsernamePasswordAuthenticationRequest request,
+                                              AuthenticationRequestContext context) {
+        return context.runBlocking(() -> {
+            String password = new String(request.getPassword().getPassword());
+            Optional<AppUser> user = users.authenticate(request.getUsername(), password);
+            if (user.isEmpty()) {
+                throw new AuthenticationFailedException();
+            }
+            return QuarkusSecurityIdentity.builder()
+                    .setPrincipal(new QuarkusPrincipal(user.get().getUsername()))
+                    .addRole(user.get().getRole().getKey())
+                    .addAttribute("fullName", user.get().getFullName())
+                    .build();
+        });
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\in\security\UserTrustedIdentityProvider.java =====
+package com.facturadian.infrastructure.adapter.in.security;
+
+import com.facturadian.domain.model.AppUser;
+import com.facturadian.application.port.in.UserUseCase;
+import io.quarkus.security.AuthenticationFailedException;
+import io.quarkus.security.identity.AuthenticationRequestContext;
+import io.quarkus.security.identity.IdentityProvider;
+import io.quarkus.security.identity.SecurityIdentity;
+import io.quarkus.security.identity.request.TrustedAuthenticationRequest;
+import io.quarkus.security.runtime.QuarkusPrincipal;
+import io.quarkus.security.runtime.QuarkusSecurityIdentity;
+import io.smallrye.mutiny.Uni;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import java.util.Optional;
+
+/** Reconoce a un usuario que ya inició sesión (cookie de sesión), sin pedir la contraseña otra vez. */
+@ApplicationScoped
+public class UserTrustedIdentityProvider implements IdentityProvider<TrustedAuthenticationRequest> {
+
+    @Inject
+    UserUseCase users;
+
+    @Override
+    public Class<TrustedAuthenticationRequest> getRequestType() {
+        return TrustedAuthenticationRequest.class;
+    }
+
+    @Override
+    public Uni<SecurityIdentity> authenticate(TrustedAuthenticationRequest request,
+                                              AuthenticationRequestContext context) {
+        return context.runBlocking(() -> {
+            Optional<AppUser> user = users.findActiveUser(request.getPrincipal());
+            if (user.isEmpty()) {
+                throw new AuthenticationFailedException();
+            }
+            return QuarkusSecurityIdentity.builder()
+                    .setPrincipal(new QuarkusPrincipal(user.get().getUsername()))
+                    .addRole(user.get().getRole().getKey())
+                    .addAttribute("fullName", user.get().getFullName())
+                    .build();
+        });
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\ClientRepositoryAdapter.java =====
+package com.facturadian.infrastructure.adapter.out.persistence;
+
+import com.facturadian.domain.model.Client;
+import com.facturadian.application.port.out.ClientRepositoryPort;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.ClientEntity;
+import com.facturadian.infrastructure.adapter.out.persistence.mapper.ClientMapper;
+import com.facturadian.infrastructure.adapter.out.persistence.repository.ClientPanacheRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+import java.util.List;
+import java.util.Optional;
+
+@ApplicationScoped
+@Transactional
+public class ClientRepositoryAdapter implements ClientRepositoryPort {
+
+    @Inject
+    ClientPanacheRepository repository;
+
+    @Override
+    public Client save(Client client) {
+        ClientEntity entity = ClientMapper.toEntity(client);
+        if (entity.getId() == null) {
+            repository.persist(entity);
+        } else {
+            entity = repository.getEntityManager().merge(entity);
+        }
+        return ClientMapper.toDomain(entity);
+    }
+
+    @Override
+    public Optional<Client> findById(Long id) {
+        return repository.findByIdOptional(id).map(ClientMapper::toDomain);
+    }
+
+    @Override
+    public Optional<Client> findByNit(String nit) {
+        return repository.find("nit", nit).firstResultOptional().map(ClientMapper::toDomain);
+    }
+
+    @Override
+    public List<Client> findAll() {
+        return repository.list("order by name").stream().map(ClientMapper::toDomain).toList();
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\InvoiceRepositoryAdapter.java =====
+package com.facturadian.infrastructure.adapter.out.persistence;
+
+import com.facturadian.domain.exception.DuplicateInvoiceNumberException;
+import com.facturadian.domain.model.Invoice;
+import com.facturadian.application.port.out.InvoiceRepositoryPort;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.ClientEntity;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.InvoiceEntity;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.ProductEntity;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.UserEntity;
+import com.facturadian.infrastructure.adapter.out.persistence.mapper.InvoiceMapper;
+import com.facturadian.infrastructure.adapter.out.persistence.repository.ClientPanacheRepository;
+import com.facturadian.infrastructure.adapter.out.persistence.repository.InvoicePanacheRepository;
+import com.facturadian.infrastructure.adapter.out.persistence.repository.UserPanacheRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceException;
+import jakarta.transaction.Transactional;
+import java.sql.SQLIntegrityConstraintViolationException;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+import org.hibernate.exception.ConstraintViolationException;
+
+/**
+ * @Transactional en la clase: el mapeo a dominio ocurre dentro de la transacción,
+ * así los ítems (carga perezosa) se leen sin LazyInitializationException.
+ */
+@ApplicationScoped
+@Transactional
+public class InvoiceRepositoryAdapter implements InvoiceRepositoryPort {
+
+    @Inject
+    InvoicePanacheRepository invoiceRepository;
+
+    @Inject
+    ClientPanacheRepository clientRepository;
+
+    @Inject
+    UserPanacheRepository userRepository;
+
+    @Inject
+    EntityManager em;
+
+    @Override
+    public Invoice save(Invoice invoice) {
+        ClientEntity client = clientRepository.findById(invoice.getClient().getId());
+        UserEntity issuedBy = invoice.getIssuedBy() == null ? null : userRepository.findById(invoice.getIssuedBy().getId());
+        InvoiceEntity entity = InvoiceMapper.toEntity(invoice, client, issuedBy);
+        for (int i = 0; i < invoice.getItems().size(); i++) {
+            Long productId = invoice.getItems().get(i).getProductId();
+            if (productId != null) {
+                entity.getItems().get(i).setProduct(em.getReference(ProductEntity.class, productId));
+            }
+        }
+        try {
+            // merge sirve tanto para facturas nuevas (id null) como para actualizar existentes
+            InvoiceEntity saved = em.merge(entity);
+            em.flush();
+            return InvoiceMapper.toDomain(saved);
+        } catch (PersistenceException e) {
+            // Factura nueva rechazada por la restricción unique: el número ya lo tomó otro cajero
+            if (invoice.getId() == null && isConstraintViolation(e)) {
+                throw new DuplicateInvoiceNumberException();
+            }
+            throw e;
+        }
+    }
+
+    @Override
+    public Optional<Invoice> findById(Long id) {
+        return invoiceRepository.findByIdOptional(id).map(InvoiceMapper::toDomain);
+    }
+
+    @Override
+    public List<Invoice> findAll() {
+        return invoiceRepository.list("order by id desc").stream().map(InvoiceMapper::toDomain).toList();
+    }
+
+    @Override
+    public List<Invoice> findByIssueDateBetween(LocalDate from, LocalDate to) {
+        return invoiceRepository.list("issueDate between ?1 and ?2 order by issueDate, id", from, to)
+                .stream().map(InvoiceMapper::toDomain).toList();
+    }
+
+    @Override
+    public long count() {
+        return invoiceRepository.count();
+    }
+
+    private static boolean isConstraintViolation(Throwable error) {
+        for (Throwable t = error; t != null; t = t.getCause()) {
+            if (t instanceof ConstraintViolationException || t instanceof SQLIntegrityConstraintViolationException) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\PasswordResetTokenRepositoryAdapter.java =====
+package com.facturadian.infrastructure.adapter.out.persistence;
+
+import com.facturadian.application.port.out.PasswordResetTokenRepositoryPort;
+import com.facturadian.domain.model.PasswordResetToken;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.PasswordResetTokenEntity;
+import com.facturadian.infrastructure.adapter.out.persistence.mapper.PasswordResetTokenMapper;
+import com.facturadian.infrastructure.adapter.out.persistence.repository.PasswordResetTokenPanacheRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+@ApplicationScoped
+@Transactional
+public class PasswordResetTokenRepositoryAdapter implements PasswordResetTokenRepositoryPort {
+
+    @Inject
+    PasswordResetTokenPanacheRepository repository;
+
+    @Override
+    public PasswordResetToken save(PasswordResetToken token) {
+        PasswordResetTokenEntity entity = PasswordResetTokenMapper.toEntity(token);
+        if (entity.getId() == null) {
+            repository.persist(entity);
+        } else {
+            entity = repository.getEntityManager().merge(entity);
+        }
+        return PasswordResetTokenMapper.toDomain(entity);
+    }
+
+    @Override
+    public Optional<PasswordResetToken> findByTokenHash(String tokenHash) {
+        return repository.find("tokenHash", tokenHash).firstResultOptional().map(PasswordResetTokenMapper::toDomain);
+    }
+
+    @Override
+    public void invalidateOpenTokens(String email, LocalDateTime now) {
+        repository.update("usedAt = ?1 where email = ?2 and usedAt is null", now, email);
+    }
+
+    @Override
+    public long countCreatedSince(String email, LocalDateTime since) {
+        return repository.count("email = ?1 and createdAt >= ?2", email, since);
+    }
+
+    @Override
+    public void deleteExpiredBefore(LocalDateTime limit) {
+        repository.delete("expiresAt < ?1", limit);
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\ProductRepositoryAdapter.java =====
+package com.facturadian.infrastructure.adapter.out.persistence;
+
+import com.facturadian.application.port.out.ProductRepositoryPort;
+import com.facturadian.domain.model.Product;
+import com.facturadian.domain.model.ProductPage;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.ProductEntity;
+import com.facturadian.infrastructure.adapter.out.persistence.mapper.ProductMapper;
+import com.facturadian.infrastructure.adapter.out.persistence.repository.ProductPanacheRepository;
+import io.quarkus.hibernate.orm.panache.PanacheQuery;
+import io.quarkus.panache.common.Page;
+import io.quarkus.panache.common.Sort;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+@ApplicationScoped
+@Transactional
+public class ProductRepositoryAdapter implements ProductRepositoryPort {
+
+    @Inject
+    ProductPanacheRepository repository;
+
+    @Override
+    public Product save(Product product) {
+        ProductEntity entity = ProductMapper.toEntity(product);
+        if (entity.getId() == null) {
+            repository.persist(entity);
+        } else {
+            entity = repository.getEntityManager().merge(entity);
+        }
+        return ProductMapper.toDomain(entity);
+    }
+
+    @Override
+    public Optional<Product> findById(Long id) {
+        return repository.findByIdOptional(id).map(ProductMapper::toDomain);
+    }
+
+    @Override
+    public Optional<Product> findByCode(String code) {
+        return repository.find("code", code).firstResultOptional().map(ProductMapper::toDomain);
+    }
+
+    @Override
+    public List<Product> findAll() {
+        return repository.list("order by name").stream().map(ProductMapper::toDomain).toList();
+    }
+
+    /** Productos activos cuyo código empieza por el texto, o cuyo nombre (o alguna palabra) empieza por él. */
+    @Override
+    public List<Product> search(String query, int limit) {
+        String q = query.toLowerCase().replace("%", "").replace("_", "");
+        if (q.isBlank()) {
+            return List.of();
+        }
+        return repository.find(
+                        "active = true and (lower(code) like ?1 or lower(name) like ?1 or lower(name) like ?2)",
+                        Sort.by("name"), q + "%", "% " + q + "%")
+                .page(Page.ofSize(limit)).list()
+                .stream().map(ProductMapper::toDomain).toList();
+    }
+
+    @Override
+    public ProductPage findPage(String query, String category, Boolean active, int page, int size) {
+        StringBuilder jpql = new StringBuilder("1 = 1");
+        Map<String, Object> params = new HashMap<>();
+        if (query != null && !query.isBlank()) {
+            String text = query.trim().toLowerCase().replace("%", "").replace("_", "");
+            if (!text.isBlank()) {
+                jpql.append(" and (lower(code) like :codeText or lower(name) like :nameText)");
+                params.put("codeText", text + "%");
+                params.put("nameText", "%" + text + "%");
+            }
+        }
+        if (category != null && !category.isBlank()) {
+            jpql.append(" and category = :category");
+            params.put("category", category);
+        }
+        if (active != null) {
+            jpql.append(" and active = :active");
+            params.put("active", active);
+        }
+        PanacheQuery<ProductEntity> panacheQuery = repository.find(jpql.toString(), Sort.by("name"), params);
+        long total = panacheQuery.count();
+        List<Product> items = panacheQuery.page(Page.of(page, size)).list()
+                .stream().map(ProductMapper::toDomain).toList();
+        return new ProductPage(items, total, page, size);
+    }
+
+    @Override
+    public List<String> findCategories() {
+        return repository.getEntityManager().createQuery(
+                "select distinct p.category from ProductEntity p where p.category is not null order by p.category",
+                String.class).getResultList();
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\UserRepositoryAdapter.java =====
+package com.facturadian.infrastructure.adapter.out.persistence;
+
+import com.facturadian.domain.model.AppUser;
+import com.facturadian.domain.model.Role;
+import com.facturadian.application.port.out.UserRepositoryPort;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.UserEntity;
+import com.facturadian.infrastructure.adapter.out.persistence.mapper.UserMapper;
+import com.facturadian.infrastructure.adapter.out.persistence.repository.UserPanacheRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
+import java.util.Optional;
+
+@ApplicationScoped
+@Transactional
+public class UserRepositoryAdapter implements UserRepositoryPort {
+
+    @Inject
+    UserPanacheRepository repository;
+
+    @Override
+    public AppUser save(AppUser user) {
+        UserEntity entity = UserMapper.toEntity(user);
+        if (entity.getId() == null) {
+            repository.persist(entity);
+        } else {
+            entity = repository.getEntityManager().merge(entity);
+        }
+        return UserMapper.toDomain(entity);
+    }
+
+    @Override
+    public Optional<AppUser> findByUsername(String username) {
+        return repository.find("username", username).firstResultOptional().map(UserMapper::toDomain);
+    }
+
+    @Override
+    public Optional<AppUser> findByEmail(String email) {
+        return repository.find("email", email).firstResultOptional().map(UserMapper::toDomain);
+    }
+
+    @Override
+    public boolean existsAdmin() {
+        return repository.count("role", Role.ADMIN.name()) > 0;
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\entity\ClientEntity.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "clients")
+public class ClientEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 30)
+    private String nit;
+
+    @Column(nullable = false, length = 120)
+    private String name;
+
+    @Column(length = 120)
+    private String email;
+
+    @Column(name = "withholding_agent", nullable = false)
+    private boolean withholdingAgent;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getNit() { return nit; }
+    public void setNit(String nit) { this.nit = nit; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public boolean isWithholdingAgent() { return withholdingAgent; }
+    public void setWithholdingAgent(boolean withholdingAgent) { this.withholdingAgent = withholdingAgent; }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\entity\InvoiceEntity.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.entity;
+
+import com.facturadian.domain.model.InvoiceStatus;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "invoices")
+public class InvoiceEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "invoice_number", nullable = false, unique = true, length = 20)
+    private String invoiceNumber;
+
+    @Column(name = "issue_date", nullable = false)
+    private LocalDate issueDate;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private InvoiceStatus status;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "client_id", nullable = false)
+    private ClientEntity client;
+
+    @ManyToOne
+    @JoinColumn(name = "issued_by_id")
+    private UserEntity issuedBy;
+
+    @OneToMany(mappedBy = "invoice", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("id ASC")
+    private List<InvoiceItemEntity> items = new ArrayList<>();
+
+    @Column(precision = 14, scale = 2)
+    private BigDecimal subtotal;
+
+    @Column(precision = 14, scale = 2)
+    private BigDecimal iva;
+
+    @Column(name = "rete_iva", precision = 14, scale = 2)
+    private BigDecimal reteIva;
+
+    @Column(precision = 14, scale = 2)
+    private BigDecimal total;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getInvoiceNumber() { return invoiceNumber; }
+    public void setInvoiceNumber(String invoiceNumber) { this.invoiceNumber = invoiceNumber; }
+    public LocalDate getIssueDate() { return issueDate; }
+    public void setIssueDate(LocalDate issueDate) { this.issueDate = issueDate; }
+    public InvoiceStatus getStatus() { return status; }
+    public void setStatus(InvoiceStatus status) { this.status = status; }
+    public ClientEntity getClient() { return client; }
+    public UserEntity getIssuedBy() { return issuedBy; }
+    public void setIssuedBy(UserEntity issuedBy) { this.issuedBy = issuedBy; }
+    public void setClient(ClientEntity client) { this.client = client; }
+    public List<InvoiceItemEntity> getItems() { return items; }
+    public void setItems(List<InvoiceItemEntity> items) { this.items = items; }
+    public BigDecimal getSubtotal() { return subtotal; }
+    public void setSubtotal(BigDecimal subtotal) { this.subtotal = subtotal; }
+    public BigDecimal getIva() { return iva; }
+    public void setIva(BigDecimal iva) { this.iva = iva; }
+    public BigDecimal getReteIva() { return reteIva; }
+    public void setReteIva(BigDecimal reteIva) { this.reteIva = reteIva; }
+    public BigDecimal getTotal() { return total; }
+    public void setTotal(BigDecimal total) { this.total = total; }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\entity\InvoiceItemEntity.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.entity;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "invoice_items")
+public class InvoiceItemEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "product_name", nullable = false, length = 150)
+    private String productName;
+
+    @Column(name = "unit_price", nullable = false, precision = 14, scale = 2)
+    private BigDecimal unitPrice;
+
+    @Column(nullable = false)
+    private int quantity;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "invoice_id", nullable = false)
+    private InvoiceEntity invoice;
+
+    @ManyToOne
+    @JoinColumn(name = "product_id")
+    private ProductEntity product;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getProductName() { return productName; }
+    public void setProductName(String productName) { this.productName = productName; }
+    public BigDecimal getUnitPrice() { return unitPrice; }
+    public void setUnitPrice(BigDecimal unitPrice) { this.unitPrice = unitPrice; }
+    public int getQuantity() { return quantity; }
+    public void setQuantity(int quantity) { this.quantity = quantity; }
+    public InvoiceEntity getInvoice() { return invoice; }
+    public void setInvoice(InvoiceEntity invoice) { this.invoice = invoice; }
+    public ProductEntity getProduct() { return product; }
+    public void setProduct(ProductEntity product) { this.product = product; }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\entity\PasswordResetTokenEntity.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "password_reset_tokens", indexes = {@Index(name = "idx_prt_email", columnList = "email")})
+public class PasswordResetTokenEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 120)
+    private String email;
+
+    @Column(name = "token_hash", nullable = false, unique = true, length = 64)
+    private String tokenHash;
+
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "expires_at", nullable = false)
+    private LocalDateTime expiresAt;
+
+    @Column(name = "used_at")
+    private LocalDateTime usedAt;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getTokenHash() { return tokenHash; }
+    public void setTokenHash(String tokenHash) { this.tokenHash = tokenHash; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public LocalDateTime getExpiresAt() { return expiresAt; }
+    public void setExpiresAt(LocalDateTime expiresAt) { this.expiresAt = expiresAt; }
+    public LocalDateTime getUsedAt() { return usedAt; }
+    public void setUsedAt(LocalDateTime usedAt) { this.usedAt = usedAt; }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\entity\ProductEntity.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.entity;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "products")
+public class ProductEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 30)
+    private String code;
+
+    @Column(nullable = false, length = 150)
+    private String name;
+
+    @Column(name = "unit_price", nullable = false, precision = 14, scale = 2)
+    private BigDecimal unitPrice;
+
+    @Column(length = 40)
+    private String category;
+
+    @Column(nullable = false)
+    private boolean active = true;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public BigDecimal getUnitPrice() { return unitPrice; }
+    public void setUnitPrice(BigDecimal unitPrice) { this.unitPrice = unitPrice; }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\entity\UserEntity.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "app_users")
+public class UserEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 20)
+    private String username;
+
+    @Column(name = "full_name", nullable = false, length = 120)
+    private String fullName;
+
+    @Column(nullable = false, unique = true, length = 120)
+    private String email;
+
+    @Column(name = "password_hash", nullable = false, length = 100)
+    private String passwordHash;
+
+    @Column(name = "failed_attempts", nullable = false)
+    private int failedAttempts;
+
+    @Column(name = "locked_until")
+    private LocalDateTime lockedUntil;
+
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createdAt;
+
+    @Column(length = 20)
+    private String role;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+    public String getFullName() { return fullName; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getPasswordHash() { return passwordHash; }
+    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+    public int getFailedAttempts() { return failedAttempts; }
+    public void setFailedAttempts(int failedAttempts) { this.failedAttempts = failedAttempts; }
+    public LocalDateTime getLockedUntil() { return lockedUntil; }
+    public void setLockedUntil(LocalDateTime lockedUntil) { this.lockedUntil = lockedUntil; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\mapper\ClientMapper.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.mapper;
+
+import com.facturadian.domain.model.Client;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.ClientEntity;
+
+public final class ClientMapper {
+    private ClientMapper() {}
+
+    public static Client toDomain(ClientEntity e) {
+        if (e == null) return null;
+        Client c = new Client();
+        c.setId(e.getId());
+        c.setNit(e.getNit());
+        c.setName(e.getName());
+        c.setEmail(e.getEmail());
+        c.setWithholdingAgent(e.isWithholdingAgent());
+        return c;
+    }
+
+    public static ClientEntity toEntity(Client d) {
+        if (d == null) return null;
+        ClientEntity e = new ClientEntity();
+        e.setId(d.getId());
+        e.setNit(d.getNit());
+        e.setName(d.getName());
+        e.setEmail(d.getEmail());
+        e.setWithholdingAgent(d.isWithholdingAgent());
+        return e;
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\mapper\InvoiceItemMapper.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.mapper;
+
+import com.facturadian.domain.model.InvoiceItem;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.InvoiceEntity;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.InvoiceItemEntity;
+
+public final class InvoiceItemMapper {
+    private InvoiceItemMapper() {}
+
+    public static InvoiceItem toDomain(InvoiceItemEntity e) {
+        InvoiceItem d = new InvoiceItem();
+        d.setId(e.getId());
+        d.setProductName(e.getProductName());
+        d.setUnitPrice(e.getUnitPrice());
+        d.setQuantity(e.getQuantity());
+        d.setProductId(e.getProduct() == null ? null : e.getProduct().getId());
+        return d;
+    }
+
+    /** Se recibe la factura dueña para llenar la llave foránea invoice_id. */
+    public static InvoiceItemEntity toEntity(InvoiceItem d, InvoiceEntity owner) {
+        InvoiceItemEntity e = new InvoiceItemEntity();
+        e.setId(d.getId());
+        e.setProductName(d.getProductName());
+        e.setUnitPrice(d.getUnitPrice());
+        e.setQuantity(d.getQuantity());
+        e.setInvoice(owner);
+        return e;
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\mapper\InvoiceMapper.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.mapper;
+
+import com.facturadian.domain.model.Invoice;
+import com.facturadian.domain.model.InvoiceItem;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.ClientEntity;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.InvoiceEntity;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.UserEntity;
+import java.util.ArrayList;
+
+public final class InvoiceMapper {
+    private InvoiceMapper() {}
+
+    public static Invoice toDomain(InvoiceEntity e) {
+        if (e == null) return null;
+        Invoice d = new Invoice();
+        d.setId(e.getId());
+        d.setInvoiceNumber(e.getInvoiceNumber());
+        d.setIssueDate(e.getIssueDate());
+        d.setStatus(e.getStatus());
+        d.setClient(ClientMapper.toDomain(e.getClient()));
+        d.setIssuedBy(UserMapper.toDomain(e.getIssuedBy()));
+        d.setItems(new ArrayList<>(e.getItems().stream().map(InvoiceItemMapper::toDomain).toList()));
+        d.setSubtotal(e.getSubtotal());
+        d.setIva(e.getIva());
+        d.setReteIva(e.getReteIva());
+        d.setTotal(e.getTotal());
+        return d;
+    }
+
+    /** El cliente y el cajero llegan ya como entidades administradas por JPA. */
+    public static InvoiceEntity toEntity(Invoice d, ClientEntity client, UserEntity issuedBy) {
+        InvoiceEntity e = new InvoiceEntity();
+        e.setId(d.getId());
+        e.setInvoiceNumber(d.getInvoiceNumber());
+        e.setIssueDate(d.getIssueDate());
+        e.setStatus(d.getStatus());
+        e.setClient(client);
+        e.setIssuedBy(issuedBy);
+        e.setSubtotal(d.getSubtotal());
+        e.setIva(d.getIva());
+        e.setReteIva(d.getReteIva());
+        e.setTotal(d.getTotal());
+        for (InvoiceItem item : d.getItems()) {
+            e.getItems().add(InvoiceItemMapper.toEntity(item, e));
+        }
+        return e;
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\mapper\PasswordResetTokenMapper.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.mapper;
+
+import com.facturadian.domain.model.PasswordResetToken;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.PasswordResetTokenEntity;
+
+public final class PasswordResetTokenMapper {
+    private PasswordResetTokenMapper() {}
+
+    public static PasswordResetToken toDomain(PasswordResetTokenEntity e) {
+        if (e == null) return null;
+        PasswordResetToken t = new PasswordResetToken();
+        t.setId(e.getId());
+        t.setEmail(e.getEmail());
+        t.setTokenHash(e.getTokenHash());
+        t.setCreatedAt(e.getCreatedAt());
+        t.setExpiresAt(e.getExpiresAt());
+        t.setUsedAt(e.getUsedAt());
+        return t;
+    }
+
+    public static PasswordResetTokenEntity toEntity(PasswordResetToken d) {
+        if (d == null) return null;
+        PasswordResetTokenEntity e = new PasswordResetTokenEntity();
+        e.setId(d.getId());
+        e.setEmail(d.getEmail());
+        e.setTokenHash(d.getTokenHash());
+        e.setCreatedAt(d.getCreatedAt());
+        e.setExpiresAt(d.getExpiresAt());
+        e.setUsedAt(d.getUsedAt());
+        return e;
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\mapper\ProductMapper.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.mapper;
+
+import com.facturadian.domain.model.Product;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.ProductEntity;
+
+public final class ProductMapper {
+    private ProductMapper() {}
+
+    public static Product toDomain(ProductEntity e) {
+        if (e == null) return null;
+        Product p = new Product();
+        p.setId(e.getId());
+        p.setCode(e.getCode());
+        p.setName(e.getName());
+        p.setUnitPrice(e.getUnitPrice());
+        p.setCategory(e.getCategory());
+        p.setActive(e.isActive());
+        return p;
+    }
+
+    public static ProductEntity toEntity(Product d) {
+        if (d == null) return null;
+        ProductEntity e = new ProductEntity();
+        e.setId(d.getId());
+        e.setCode(d.getCode());
+        e.setName(d.getName());
+        e.setUnitPrice(d.getUnitPrice());
+        e.setCategory(d.getCategory());
+        e.setActive(d.isActive());
+        return e;
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\mapper\UserMapper.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.mapper;
+
+import com.facturadian.domain.model.AppUser;
+import com.facturadian.domain.model.Role;
+import com.facturadian.infrastructure.adapter.out.persistence.entity.UserEntity;
+
+public final class UserMapper {
+    private UserMapper() {}
+
+    public static AppUser toDomain(UserEntity e) {
+        if (e == null) return null;
+        AppUser u = new AppUser();
+        u.setId(e.getId());
+        u.setUsername(e.getUsername());
+        u.setFullName(e.getFullName());
+        u.setEmail(e.getEmail());
+        u.setPasswordHash(e.getPasswordHash());
+        u.setFailedAttempts(e.getFailedAttempts());
+        u.setLockedUntil(e.getLockedUntil());
+        u.setCreatedAt(e.getCreatedAt());
+        u.setRole(e.getRole() == null ? Role.CASHIER : Role.valueOf(e.getRole()));
+        return u;
+    }
+
+    public static UserEntity toEntity(AppUser d) {
+        if (d == null) return null;
+        UserEntity e = new UserEntity();
+        e.setId(d.getId());
+        e.setUsername(d.getUsername());
+        e.setFullName(d.getFullName());
+        e.setEmail(d.getEmail());
+        e.setPasswordHash(d.getPasswordHash());
+        e.setFailedAttempts(d.getFailedAttempts());
+        e.setLockedUntil(d.getLockedUntil());
+        e.setCreatedAt(d.getCreatedAt());
+        e.setRole(d.getRole().name());
+        return e;
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\repository\ClientPanacheRepository.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.repository;
+
+import com.facturadian.infrastructure.adapter.out.persistence.entity.ClientEntity;
+import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
+public class ClientPanacheRepository implements PanacheRepository<ClientEntity> {
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\repository\InvoicePanacheRepository.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.repository;
+
+import com.facturadian.infrastructure.adapter.out.persistence.entity.InvoiceEntity;
+import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
+public class InvoicePanacheRepository implements PanacheRepository<InvoiceEntity> {
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\repository\PasswordResetTokenPanacheRepository.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.repository;
+
+import com.facturadian.infrastructure.adapter.out.persistence.entity.PasswordResetTokenEntity;
+import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
+public class PasswordResetTokenPanacheRepository implements PanacheRepository<PasswordResetTokenEntity> {
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\repository\ProductPanacheRepository.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.repository;
+
+import com.facturadian.infrastructure.adapter.out.persistence.entity.ProductEntity;
+import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
+public class ProductPanacheRepository implements PanacheRepository<ProductEntity> {
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\persistence\repository\UserPanacheRepository.java =====
+package com.facturadian.infrastructure.adapter.out.persistence.repository;
+
+import com.facturadian.infrastructure.adapter.out.persistence.entity.UserEntity;
+import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
+public class UserPanacheRepository implements PanacheRepository<UserEntity> {
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\adapter\out\security\BcryptPasswordHasherAdapter.java =====
+package com.facturadian.infrastructure.adapter.out.security;
+
+import com.facturadian.application.port.out.PasswordHasherPort;
+import io.quarkus.elytron.security.common.BcryptUtil;
+import jakarta.enterprise.context.ApplicationScoped;
+
+/** Adaptador de salida: cifra y compara contraseñas con BCrypt. */
+@ApplicationScoped
+public class BcryptPasswordHasherAdapter implements PasswordHasherPort {
+
+    @Override
+    public String hash(String rawPassword) {
+        return BcryptUtil.bcryptHash(rawPassword);
+    }
+
+    @Override
+    public boolean matches(String rawPassword, String hash) {
+        return BcryptUtil.matches(rawPassword, hash);
+    }
+}
+===== C:\Users\ediso\facturadian\src\main\java\com\facturadian\infrastructure\config\TemplateDataConfig.java =====
+package com.facturadian.infrastructure.config;
+
+import com.facturadian.domain.model.Client;
+import com.facturadian.domain.model.Invoice;
+import com.facturadian.domain.model.InvoiceItem;
+import com.facturadian.domain.model.InvoiceStatus;
+import com.facturadian.domain.model.Product;
+import com.facturadian.domain.model.SalesSummary;
+import io.quarkus.qute.TemplateData;
+
+/** Registra las clases del dominio para Qute sin tocar el dominio. */
+@TemplateData(target = Invoice.class)
+@TemplateData(target = InvoiceItem.class)
+@TemplateData(target = Client.class)
+@TemplateData(target = Product.class)
+@TemplateData(target = InvoiceStatus.class)
+@TemplateData(target = SalesSummary.class)
+public class TemplateDataConfig {
+}
