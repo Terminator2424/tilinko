@@ -21,7 +21,7 @@ public class Invoice {
     private BigDecimal subtotal = BigDecimal.ZERO;
     private BigDecimal iva = BigDecimal.ZERO;
     private BigDecimal reteIva = BigDecimal.ZERO;
-    private BigDecimal total = BigDecimal.ZERO; private String paymentMethod; private BigDecimal amountReceived;
+    private BigDecimal total = BigDecimal.ZERO; private String paymentMethod; private BigDecimal amountReceived; private LocalDate paidDate;
 
     public Invoice() {}
 
@@ -55,7 +55,7 @@ public class Invoice {
     }
 
     /** Regla: una factura Pagada o ya Anulada no se puede anular. */
-    public void pay(String method, BigDecimal received) { if (method == null || !java.util.List.of("EFECTIVO", "NEQUI", "TARJETA", "TRANSFERENCIA").contains(method)) { throw new BusinessException("Elige un metodo de pago."); } BigDecimal paid = total; if ("EFECTIVO".equals(method) && received != null) { if (received.compareTo(total) < 0) { throw new BusinessException("El dinero recibido no alcanza."); } paid = received; } markAsPaid(); this.paymentMethod = method; this.amountReceived = paid; } public String getPaymentMethod() { return paymentMethod; } public void setPaymentMethod(String m) { this.paymentMethod = m; } public BigDecimal getAmountReceived() { return amountReceived; } public void setAmountReceived(BigDecimal v) { this.amountReceived = v; } public boolean isCash() { return "EFECTIVO".equals(paymentMethod); } public BigDecimal getChangeDue() { return amountReceived == null ? BigDecimal.ZERO : amountReceived.subtract(total); } public String getPaymentLabel() { return paymentMethod == null ? null : paymentMethod.charAt(0) + paymentMethod.substring(1).toLowerCase(); } public void cancel() {
+    public void pay(String method, BigDecimal received) { if (method == null || !java.util.List.of("EFECTIVO", "NEQUI", "TARJETA", "TRANSFERENCIA").contains(method)) { throw new BusinessException("Elige un metodo de pago."); } BigDecimal paid = total; if ("EFECTIVO".equals(method) && received != null) { if (received.compareTo(total) < 0) { throw new BusinessException("El dinero recibido no alcanza."); } paid = received; } markAsPaid(); this.paymentMethod = method; this.amountReceived = paid; this.paidDate = LocalDate.now(); } public LocalDate getPaidDate() { return paidDate; } public void setPaidDate(LocalDate v) { this.paidDate = v; } public String getPaymentMethod() { return paymentMethod; } public void setPaymentMethod(String m) { this.paymentMethod = m; } public BigDecimal getAmountReceived() { return amountReceived; } public void setAmountReceived(BigDecimal v) { this.amountReceived = v; } public boolean isCash() { return "EFECTIVO".equals(paymentMethod); } public BigDecimal getChangeDue() { return amountReceived == null ? BigDecimal.ZERO : amountReceived.subtract(total); } public String getPaymentLabel() { return paymentMethod == null ? null : paymentMethod.charAt(0) + paymentMethod.substring(1).toLowerCase(); } public void cancel() {
         if (status == InvoiceStatus.PAID) {
             throw new BusinessException("Una factura pagada no se puede anular.");
         }

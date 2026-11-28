@@ -1,0 +1,26 @@
+{#include layout}
+{#title}Cuadre de caja{/title}
+{#body}
+<h1>Cuadre de caja</h1>
+<p>{#if admin}Ventas de todos los cajeros{#else}Tus facturas cobradas{/if}</p>
+<form method="get" action="/cuadre" class="d-flex gap-2 mb-3">
+  <input type="date" name="fecha" value="{date}" class="form-control w-auto">
+  <button class="btn btn-dark" type="submit">Ver</button>
+</form>
+<table class="table">
+  <thead><tr><th>M&eacute;todo</th><th>Facturas</th><th>Total</th></tr></thead>
+  <tbody>
+  {#for l in lines}<tr><td>{l.method}</td><td>{l.count}</td><td>{l.total.money}</td></tr>{/for}
+  </tbody>
+  <tfoot><tr><th colspan="2">TOTAL</th><th>{total.money}</th></tr></tfoot>
+</table>
+<div id="arqueo" data-efectivo="{cash}">
+  <label for="base">Base inicial</label>
+  <input id="base" class="form-control w-auto mb-2" inputmode="numeric">
+  <label for="contado">Efectivo contado en caja</label>
+  <input id="contado" class="form-control w-auto mb-2" inputmode="numeric">
+  <p class="fs-4" id="diferencia" aria-live="polite"></p>
+</div>
+<script src="/js/cuadre.js"></script>
+{/body}
+{/include}
