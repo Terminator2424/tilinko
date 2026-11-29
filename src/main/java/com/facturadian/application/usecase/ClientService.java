@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 public class ClientService implements ClientUseCase {
 
     private static final Pattern NIT = Pattern.compile("^[0-9.\\-]{5,20}$");
-    private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
+    private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s.]+(\\.[^@\\s.]+)+$");
 
     private final ClientRepositoryPort clientRepository;
 

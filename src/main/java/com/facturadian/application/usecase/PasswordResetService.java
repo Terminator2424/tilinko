@@ -30,7 +30,7 @@ import java.util.regex.Pattern;
 public class PasswordResetService implements PasswordResetUseCase {
 
     private static final Logger LOG = Logger.getLogger(PasswordResetService.class.getName());
-    private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
+    private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s.]+(\\.[^@\\s.]+)+$");
     private static final int MAX_PER_EMAIL_PER_HOUR = 3;
     private static final int MAX_PER_CLIENT_PER_HOUR = 10;
     private static final long HOUR_MS = 3_600_000L;

@@ -13,7 +13,7 @@ public class UserService implements UserUseCase {
 
     private static final Pattern USERNAME = Pattern.compile("^[a-z0-9_]{4,20}$");
     private static final Pattern FULL_NAME = Pattern.compile("^[\\p{L} .'-]{3,120}$");
-    private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
+    private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s.]+(\\.[^@\\s.]+)+$");
 
     private final UserRepositoryPort repository;
     private final PasswordHasherPort hasher;
