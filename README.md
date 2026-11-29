@@ -41,11 +41,10 @@ Guías: [escáneres y celular](docs/ESCANERES.md) · [correo](docs/CORREO.md)
 
 | Qué | Dónde |
 |---|---|
-| Base de datos | `%USERPROFILE%\FacturaDIAN\datos` |
-| Copias | `Documentos\RespaldosFacturaDIAN` |
-| Programa y `.env` | `%LOCALAPPDATA%\Programs\FacturaDIAN` |
+| Base de datos | `%USERPROFILE%\Tilinko\datos` |
+| Copias | `Documentos\RespaldosTilinko` |
+| Programa y `.env` | `%LOCALAPPDATA%\Programs\Tilinko` |
 
-Las carpetas conservan el nombre anterior del proyecto para no perder datos al actualizar.
 Pase las copias a una memoria USB. Para recuperar una, cierre Tilinko y abra `Restaurar.bat`.
 
 ## Contraseñas

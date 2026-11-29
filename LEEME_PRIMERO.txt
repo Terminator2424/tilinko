@@ -13,7 +13,7 @@ OTROS PC (misma red): en el navegador https://IP-DEL-PC-PRINCIPAL:8443
 CELULAR: mismo Wi-Fi, boton "Conectar celular". Si avisa que la
 conexion no es privada: Avanzado > Continuar.
 
-COPIAS: se hacen al abrir el programa, en Documentos\RespaldosFacturaDIAN.
+COPIAS: se hacen al abrir el programa, en Documentos\RespaldosTilinko.
 Paselas a una USB. Para recuperar: cierre el programa y abra Restaurar.bat.
 
 CORREO (opcional): en .env llene MAIL_USERNAME y MAIL_PASSWORD

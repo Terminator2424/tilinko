@@ -79,7 +79,7 @@ Las vinculaciones viven en memoria: para varios servidores habría que moverlas 
 Detecta la IP, genera un certificado autofirmado con esa IP y arranca en el puerto 8443.
 Una vez, en PowerShell como administrador, permite el puerto:
 
-    New-NetFirewallRule -DisplayName "FacturaDIAN 8443" -Direction Inbound -Protocol TCP -LocalPort 8443 -Action Allow -Profile Private
+    New-NetFirewallRule -DisplayName "Tilinko 8443" -Direction Inbound -Protocol TCP -LocalPort 8443 -Action Allow -Profile Private
 
 El Wi-Fi debe estar marcado como red "Privada" en Windows. La primera vez el celular mostrará un aviso
 del certificado: es normal (es un certificado propio); se acepta y se continúa.

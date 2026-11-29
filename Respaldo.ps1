@@ -1,6 +1,6 @@
 # Copia la base de datos antes de arrancar (con el programa cerrado)
-$db = "$env:USERPROFILE\FacturaDIAN\datos\facturadian.mv.db"
-$dir = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'RespaldosFacturaDIAN'
+$db = "$env:USERPROFILE\Tilinko\datos\facturadian.mv.db"
+$dir = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'RespaldosTilinko'
 if (-not (Test-Path $db)) { return }
 New-Item -ItemType Directory -Force $dir | Out-Null
 $file = Join-Path $dir ("facturadian_{0:yyyyMMdd_HHmmss}.mv.db" -f (Get-Date))

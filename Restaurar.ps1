@@ -1,5 +1,5 @@
-$db = "$env:USERPROFILE\FacturaDIAN\datos\facturadian.mv.db"
-$dir = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'RespaldosFacturaDIAN'
+$db = "$env:USERPROFILE\Tilinko\datos\facturadian.mv.db"
+$dir = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'RespaldosTilinko'
 try { (New-Object Net.Sockets.TcpClient('127.0.0.1', 8080)).Close(); Write-Host 'Primero cierre Tilinko.'; return } catch {}
 $copias = @(Get-ChildItem $dir -Filter facturadian_*.mv.db -ErrorAction SilentlyContinue | Sort-Object Name -Descending)
 if ($copias.Count -eq 0) { Write-Host 'No hay copias.'; return }

@@ -33,10 +33,10 @@ if ($ip) {
     $puerto = 8443
 
     # Permiso del firewall para el celular (Windows pide confirmacion una sola vez)
-    if (-not (Get-NetFirewallRule -DisplayName 'FacturaDIAN 8443' -ErrorAction SilentlyContinue)) {
+    if (-not (Get-NetFirewallRule -DisplayName 'Tilinko 8443' -ErrorAction SilentlyContinue)) {
       Write-Host 'Para usar el celular, acepte la ventana de permiso de Windows.'
       try {
-        Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile -Command "New-NetFirewallRule -DisplayName ''FacturaDIAN 8443'' -Direction Inbound -Protocol TCP -LocalPort 8443 -Action Allow -Profile Private"'
+        Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile -Command "New-NetFirewallRule -DisplayName ''Tilinko 8443'' -Direction Inbound -Protocol TCP -LocalPort 8443 -Action Allow -Profile Private"'
       } catch { Write-Warning 'Sin permiso: el celular no podra conectarse.' }
     }
   }
