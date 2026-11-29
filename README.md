@@ -6,6 +6,14 @@ Ventas, inventario y caja para tiendas pequeñas. Funciona en tu propio computad
 
 > Tilinko genera comprobantes de venta. **No emite factura electrónica ante la DIAN.**
 
+## Así funciona
+
+### Escáner y factura
+![Escáner y factura](docs/img/venta.gif)
+
+### Cuadre de caja
+![Cuadre](docs/img/cuadre.gif)
+
 ## Funciones
 
 - **Venta rápida:** lector USB/Bluetooth o el celular como escáner.
