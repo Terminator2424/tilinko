@@ -35,6 +35,8 @@ El celular se conecta con el botón **Conectar celular**.
 - Todos los equipos deben estar en la misma red privada. No use el Wi-Fi de los clientes.
 - El navegador avisará que la conexión no es privada, porque el certificado lo crea su propio PC: *Avanzado* > *Continuar*.
 
+Guías: [escáneres y celular](docs/ESCANERES.md) · [correo](docs/CORREO.md)
+
 ## Datos y copias de seguridad
 
 | Qué | Dónde |

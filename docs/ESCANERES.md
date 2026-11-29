@@ -1,4 +1,4 @@
-# Escáneres y celular en FacturaDIAN
+# Escáneres y celular en Tilinko
 
 La app acepta tres formas de leer códigos de barras. Las tres entregan el código a la misma pantalla
 (Nueva factura y Registrar producto), así que el resto de la lógica no cambia.
